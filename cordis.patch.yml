@@ -1,0 +1,3 @@
+- insert:
+    - id: endfield-theme
+      name: '@local/dsh-endfield-theme'
