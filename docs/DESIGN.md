@@ -1,7 +1,16 @@
-# endfield-theme 设计说明（DESIGN.md）
+# Harness Editorial / Cold Forge 设计说明（DESIGN.md）
 
 > 面向维护者。用户视角的用法见 `README.md`；逐版差异见 `CHANGELOG.md`。
 > 设计语汇来自桌面「图书馆」里的 `arknights-ui-design` 规范，本文件只记录**落到代码上的取舍**。
+
+## 0. 当前 1.7.0 — Cold Forge（2026-12-16）
+
+> 第 0 节是当前版本的权威摘要；第 1 节起为早期 0.x–1.6 的演变记录，其中旧的色值/字体/措辞可能已过时。
+
+- **配色**：冷钢蓝 `#E8EFF1` 60% 主色；石墨 `#0C171D` / 墨 `#0A151A` 30%（浅色 sidebar 整体变石墨命令栏）；信号橙 `#F26B1D` ≤10%（与冷钢蓝 171° 近互补），只做填充；`#9A3600` 为 accent-deep；详见 `PALETTE.md`。
+- **字体**：唯一 Latin 字族 Archivo（可变 wght + wdth）——页眉 80/800/wdth112、数字压缩 90/86、UI 常规；中文 Noto Sans SC。1.6 的衬线系统已撤掉。
+- **动效**：pointer spotlight + 0.46s 点击方环；无 reticle / 无编号视差 / 无 send sweep。
+- **边界**：2px 墨 focus；border-l1 3.25:1 / border-l2 6.63:1。浅色 header 与 frame 均为钢色（#E8EFF1 / #D7E2E6），top 不再有白/暖色横带。
 
 ## 1. 目标与边界
 
