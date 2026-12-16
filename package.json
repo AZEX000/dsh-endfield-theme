@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-endfield-theme",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
-  "description": "Harness Editorial — warm-paper, signal-orange editorial skin for the DeepSeek Harness Web UI.",
+  "description": "Harness Editorial — Cold Forge industrial skin for the DeepSeek Harness Web UI (steel blue 60 / graphite 30 / signal orange 10; Archivo type).",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -22,7 +22,8 @@
     "fonts/Saira-OFL.txt",
     "fonts/InstrumentSerif-OFL.txt",
     "fonts/InterTight-OFL.txt",
-    "fonts/JetBrainsMono-OFL.txt"
+    "fonts/JetBrainsMono-OFL.txt",
+    "fonts/Archivo-OFL.txt"
   ],
   "dsh": {
     "bundle": {
