@@ -274,7 +274,7 @@ html[data-dsh-endfield] pre::after{
 html[data-dsh-endfield][data-ds-theme-source="light"] .ef-row::after,
 html[data-dsh-endfield][data-ds-theme-source="light"] [role="tab"]::after,
 html[data-dsh-endfield][data-ds-theme-source="light"] pre::after{
-  background: linear-gradient(90deg,rgba(201,180,0,0) 0%, rgba(201,180,0,.04) 40%, rgba(201,180,0,.10) 60%,rgba(201,180,0,.20) 74%, rgba(201,180,0,.40) 84%, rgba(201,180,0,.56) 90%,rgba(201,180,0,.72) 95%, rgba(201,180,0,.84) 100%) !important;
+  background: linear-gradient(90deg,rgba(var(--ef-accent-rgb),0) 0%, rgba(var(--ef-accent-rgb),.04) 40%, rgba(var(--ef-accent-rgb),.10) 60%,rgba(var(--ef-accent-rgb),.20) 74%, rgba(var(--ef-accent-rgb),.40) 84%, rgba(var(--ef-accent-rgb),.56) 90%,rgba(var(--ef-accent-rgb),.72) 95%, rgba(var(--ef-accent-rgb),.84) 100%) !important;
 }
 html[data-dsh-endfield] .ef-row:hover::after,
 html[data-dsh-endfield] [role="tab"]:hover::after,
@@ -1535,6 +1535,49 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
 }
 `
 
+    /* ---------- 1.9.0: pin overlap, telemetry scope, cursor-proximity watermark ---------- */
+    const EF190_CSS = `
+/* 1.9.0: the sidebar index sat at right:2px, exactly on top of the 28px pin button that fades in.
+   Hovering moves the counter just left of the pin (right:34px) instead of hiding either indicator. */
+html[data-dsh-endfield] [class*="sidebarCol"] [class*="panelEntry"]::after{
+  transition:opacity .12s linear,transform .12s linear,right .12s linear;
+}
+html[data-dsh-endfield] [class*="sidebarCol"] [class*="panelEntry"]:hover::after{
+  right:34px!important;
+}
+
+/* 1.9.0 neundex principle — a tiny oscilloscope beside the real tok/s gauge.
+   It reads the displayed token speed; JS only draws the sampled history, never invents it. */
+html[data-dsh-endfield] .ef-scope{
+  display:block; flex:0 0 32px; width:32px; height:12px; margin-left:3px; align-self:center;
+  overflow:visible; opacity:.95;
+}
+html[data-dsh-endfield] .ef-scope .ef-scope-base{stroke:var(--dsw-alias-border-l2);stroke-width:.75;opacity:.75}
+html[data-dsh-endfield] .ef-scope .ef-scope-line{fill:none;stroke:var(--ef-accent);stroke-width:1.35;stroke-linecap:square;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
+html[data-dsh-endfield] .ef-scope[data-ef-live="0"]{opacity:.55}
+
+/* 1.9.0 text cursor proximity — only the giant header HARNESS watermark, not body text.
+   The real glyphs stay as background-clip:text; the radial signal-orange light follows the cursor
+   and is removed by the same 1.8s idle timer as the pointer glow. */
+html[data-dsh-endfield][data-ef-pointer="live"] [data-slot="conversation.header"] > header::after{
+  background-image:
+    radial-gradient(150px circle at var(--ef-gx,-999px) var(--ef-gy,-999px), var(--ef-accent-deep) 0%, transparent 72%),
+    linear-gradient(var(--ef-word-base, currentColor), var(--ef-word-base, currentColor))!important;
+  -webkit-background-clip:text!important; background-clip:text!important;
+  -webkit-text-fill-color:transparent!important; color:transparent!important;
+  opacity:1!important;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"][data-ef-pointer="live"] [data-slot="conversation.header"] > header::after{
+  --ef-word-base:color-mix(in srgb,var(--dsw-alias-label-primary) 9.5%, transparent);
+}
+html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [data-slot="conversation.header"] > header::after{
+  --ef-word-base:color-mix(in srgb,var(--ef-accent) 13%, transparent);
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-dsh-endfield] .ef-scope{display:none!important}
+}
+`
+
     return {
       apply(ctx) {
         let tokens = null
@@ -1556,7 +1599,7 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
           if (styleEl) return
           styleEl = document.createElement('style')
           styleEl.setAttribute('data-dsh-endfield-theme', '')
-          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS + '\n' + EF180_CSS
+          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS + '\n' + EF180_CSS + '\n' + EF190_CSS
           document.head.appendChild(styleEl)
         }
         let mo = null
@@ -1745,14 +1788,68 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
             hudEl.style.setProperty('--ef-mx', e.clientX + 'px')
             hudEl.style.setProperty('--ef-my', e.clientY + 'px')
             if (hudEl.getAttribute('data-ef-pointer') !== 'live') hudEl.setAttribute('data-ef-pointer', 'live')
+            /* 1.9.0: cursor-proximity on the header watermark (skipped when motion is reduced). */
+            if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+              document.documentElement.style.setProperty('--ef-gx', e.clientX + 'px')
+              document.documentElement.style.setProperty('--ef-gy', e.clientY + 'px')
+              if (document.documentElement.getAttribute('data-ef-pointer') !== 'live') document.documentElement.setAttribute('data-ef-pointer', 'live')
+            }
             if (efCursorTimer) clearTimeout(efCursorTimer)
-            efCursorTimer = setTimeout(() => { if (hudEl) hudEl.removeAttribute('data-ef-pointer') }, 1800)
+            efCursorTimer = setTimeout(() => {
+              if (hudEl) hudEl.removeAttribute('data-ef-pointer')
+              document.documentElement.removeAttribute('data-ef-pointer')
+            }, 1800)
           } catch (err) {}
         }
         function startEfPointerGlow() {
           if (efPointerBound) return
           efPointerBound = true
           document.addEventListener('pointermove', efOnPointerMove, { passive: true })
+        }
+        /* 1.9.0: tiny tok/s oscilloscope. Reads only the rendered speed chip; no synthetic numbers. */
+        let efScopeTimer = 0
+        let efScopeSamples = []
+        function efScopeStep() {
+          try {
+            if (!on) return
+            const lab = document.querySelector('[class*="hNGZaa_label"]')
+            const pill = lab && lab.closest('[class*="hNGZaa_pill"]')
+            if (!pill) { efScopeSamples.length = 0; return }
+            let svg = pill.querySelector(':scope > .ef-scope')
+            if (!svg) {
+              const ns = 'http://www.w3.org/2000/svg'
+              svg = document.createElementNS(ns, 'svg')
+              svg.setAttribute('class', 'ef-scope')
+              svg.setAttribute('viewBox', '0 0 32 12')
+              svg.setAttribute('width', '32'); svg.setAttribute('height', '12')
+              svg.setAttribute('aria-hidden', 'true')
+              const base = document.createElementNS(ns, 'line')
+              base.setAttribute('class', 'ef-scope-base')
+              base.setAttribute('x1', '0'); base.setAttribute('y1', '11'); base.setAttribute('x2', '32'); base.setAttribute('y2', '11')
+              const line = document.createElementNS(ns, 'polyline')
+              line.setAttribute('class', 'ef-scope-line'); line.setAttribute('points', '')
+              svg.appendChild(base); svg.appendChild(line); pill.appendChild(svg)
+            }
+            if (!efScopeSamples.length) for (let i = 0; i < 24; i++) efScopeSamples.push(0)
+            const running = !!document.querySelector('[class*="V4vHZW_running"]')
+            const m = (lab.textContent || '').match(/([\d.,]+)\s*tok\/s/i)
+            const value = running && m ? (parseFloat(m[1].replace(/,/g, '')) || 0) : 0
+            efScopeSamples.push(value); if (efScopeSamples.length > 24) efScopeSamples.shift()
+            const max = Math.max(1, ...efScopeSamples)
+            const pts = efScopeSamples.map((v, i) => ((i / 23) * 32).toFixed(2) + ',' + (11 - Math.sqrt(v / max) * 9).toFixed(2)).join(' ')
+            const line = svg.querySelector('.ef-scope-line'); if (line) line.setAttribute('points', pts)
+            svg.setAttribute('data-ef-live', running ? '1' : '0')
+          } catch (err) {}
+        }
+        function startEfScope() {
+          if (efScopeTimer) return
+          efScopeTimer = setInterval(efScopeStep, 180)
+          efScopeStep()
+        }
+        function stopEfScope() {
+          if (efScopeTimer) { clearInterval(efScopeTimer); efScopeTimer = 0 }
+          efScopeSamples.length = 0
+          document.querySelectorAll('.ef-scope').forEach((n) => n.remove())
         }
         /* 1.6.0: click pulse only (no reticle / no parallax / no send sweep) */
         let efPingBound = false
@@ -1832,6 +1929,7 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
           try { startEfClock(); startEfPointerGlow() } catch (err) {}
           try { startEfTabNoWatch() } catch (err) {}
           try { startEfClickPing() } catch (err) {}
+          try { startEfScope() } catch (err) {}
           if (!bootWiped) { bootWiped = true; setTimeout(playThemeWipe, 300) }
           scheduleRestyle()
           /* 0.21.1: tab numbering disabled — the injected badge forced tabs to wrap
@@ -1850,8 +1948,8 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.8.0'
-          console.info('[endfield-theme] v1.8.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.9.0'
+          console.info('[endfield-theme] v1.9.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -1872,6 +1970,10 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
           if (efTabNoWatch) { try { efTabNoWatch.disconnect() } catch (err) {} efTabNoWatch = null }
           if (efCursorTimer) { clearTimeout(efCursorTimer); efCursorTimer = 0 }
           stopEfClickPing()
+          stopEfScope()
+          document.documentElement.removeAttribute('data-ef-pointer')
+          document.documentElement.style.removeProperty('--ef-gx')
+          document.documentElement.style.removeProperty('--ef-gy')
           document.documentElement.style.removeProperty('--ef-scroll')
           console.info('[endfield-theme] off')
         }
@@ -2047,7 +2149,7 @@ html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.8.0)')
+    console.info('[endfield-theme] module registered (v1.9.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
