@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-endfield-theme",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
-  "description": "Arknights: Endfield-flavoured theme for the DeepSeek Harness Web UI.",
+  "description": "Harness Editorial — warm-paper, signal-orange editorial skin for the DeepSeek Harness Web UI.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -19,7 +19,10 @@
     "icon.svg",
     "README.md",
     "CHANGELOG.md",
-    "fonts/Saira-OFL.txt"
+    "fonts/Saira-OFL.txt",
+    "fonts/InstrumentSerif-OFL.txt",
+    "fonts/InterTight-OFL.txt",
+    "fonts/JetBrainsMono-OFL.txt"
   ],
   "dsh": {
     "bundle": {
