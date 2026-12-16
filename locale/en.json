@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Endfield theme",
-    "description": "Restyles the Web UI in the Arknights: Endfield industrial style: paper surfaces, one yellow accent, square corners, highlighter links.",
+    "title": "Harness Editorial",
+    "description": "Warm-paper, signal-orange editorial skin for the DeepSeek Harness Web UI: Instrument Serif display type, Inter Tight UI type, cut corners, pointer glow and click pulse.",
     "detail": "docs/DETAIL.md"
   }
 }
