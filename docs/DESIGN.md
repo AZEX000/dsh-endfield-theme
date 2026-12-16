@@ -86,6 +86,9 @@
 - 1.3.0「LIVE PILOT」：四角瞄准框（pointermove，`.ef-glow::after`，1.8s idle 后隐藏）、
   指针光 380px、01/02/03 巨型编号随指针 ±12/±9px 视差、点击扫描环 `.ef-click-ping`、
   composer 发送 `.ef-send-sweep` 黄色光脉冲；reduced-motion 全部跳过。
+- 1.4.0「HIGH-CONTRAST LIGHT」：浅色纸 `#F4F4F2→#FBFBF7`、墨 `#161616→#080807`，灰阶拉开
+  （secondary 12.25:1、caption 7.14:1、border-l1 3.90:1）；状态色全部加深过 AA。
+  `EF140_CSS` 同时挂 html 和 body，修掉 1.2.0 只挂 html 被 body 旧值挡住的 bug。WCAG 1.4.3/1.4.11 对齐。
 
 ## 5. 几何
 
