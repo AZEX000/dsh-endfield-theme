@@ -1,8 +1,11 @@
-# 终末地主题（Endfield theme）· 1.3.0
+# 终末地主题（Endfield theme）· 1.4.0
 
 一个 DSH Web UI 主题 bundle：纸面底色、单一荧光黄、Saira 宽体标签、直角与斜切、巨型页签编号和指针反馈。
 
 ## 它做了什么
+
+- **1.4.0 浅色高对比**：纸 `#FBFBF7`、墨 `#080807`、边框 `#7F7F74`、次要字 `#33332D`；
+  正文/次要/状态色与边框都按 WCAG 2.2 的 4.5:1 / 3:1 重新对过，深色不变。
 
 - 启用后给 Web UI 挂上 `html[data-dsh-endfield]`，并按当前 `data-ds-theme-source`（light / dark）覆盖 alias 色板与界面样式；不会改 Host 行为。
 - 页眉 72px 实心 `ENDFIELD` 字标（让开 utility 按钮）；斜切 10px 的页签；左栏巨型 `01 / 02 / 03` 当前页签编号（跟着切换）。
