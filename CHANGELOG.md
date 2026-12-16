@@ -1,5 +1,33 @@
 # endfield-theme 变更记录
 
+## 1.5.0 — 2026-12-16（01 工业橙 · 焦点环 · 单一光斑 · 层级回调）
+
+承 1.4.0 的四套浅色候选，**选 01 工业橙**，并做上一轮列出的 2–4：
+
+- **浅色改成 01 工业橙**：纸 `#FFF8EF`、layer2 `#EFE4D4`、layer3 `#E2D3BF`、墨 `#100D09`、
+  secondary `#40362C`、tertiary `#554737`、caption `#635442`；accent fill `#F26B1D`、
+  accent-deep `#9A3600`（光晕）、hover `#FF8A3D`、dim `#B35A2D`；sidebar `#F5EBDD`。
+  对比：墨/纸 18.39:1，secondary 11.18，caption 6.92，border-l1 3.24，border-l2 6.19。
+  强调块继续压 #161616 (5.94:1)；accent-deep/纸 6.87:1。状态色全部仍过 AA。
+- **强调色变量化**：53 个 `#FFFA00`、17 个 rgba(255,250,0,…) 及 hover/dim/deep 色改为
+  `--ef-accent` / `--ef-accent-rgb` / `--ef-accent-hover` / `--ef-accent-dim` / `--ef-accent-deep`；
+  light 下是工业橙，dark 仍解析为 `#FFFA00`（深色色盘没改）。EF150 的 light token 选择器同时写 html 与 body。
+- **焦点环修复**：`--dsw-focus-ring-color` 和 `:focus-visible` 从 1px `#FFFA00`（浅色纸底上 1.07:1）改成
+  2px `var(--ef-focus)`（light `#100D09`，18.39:1；dark `#FFFA00`），dock row 的 focus 也统一。
+  `--dsw-focus-ring-width` 1px→2px。
+- **动效收束（1→1）**：从样式组装里拿掉 `EF130_CSS`，删掉 click ping + send sweep 的 JS 监听与节点创建，
+  pointermove 只写聚光位置 / `data-ef-pointer`。只留 **pointer spotlight**：light 用 accent-deep 28% 的 380px radial，
+  移动时出现，停 1.8s 淡出（opacity 0.22s）；dark 仍用 7% brand 光（不淡化）。准星、编号视差不再存在。
+  这样正文静止时没有动画/光斑。
+- **层级回调**：light 的 border-l1 从 3.90→3.24（`#9A8874` 暖灰），border-l3 3.72，border-l4 2.08；
+  input/textarea/select/[contenteditable] 的 border 用 border-l2 6.19；键盘焦点用墨色 2px。
+  装饰细线不再和控件描边同为 3.9:1 的重线。
+- 验证：`window.__DSH_ENDFIELD_APPLIED__==='1.5.0'`；getComputedStyle(body): bg #FFF8EF, accent #F26B1D,
+  ink #100D09, l1 #9A8874; pointermove → data-ef-pointer=live, glow opacity 1；1.8s 后 → null/0;
+  `.ef-click-ping/.ef-send-sweep` 0 个，reticle `::after` content none。
+  截图 `_ef_shots/theme_v150_light_nopointer.webp` 与 `_ef_shots/theme_v150_light_pointer_glow.webp`。
+  回退点 `history/1.4.0.js`。
+
 ## 1.4.0 — 2026-12-16（HIGH-CONTRAST LIGHT：把浅色灰阶拉开）
 
 依据 WCAG 2.2 对比度要求：正文 4.5:1、大字 3:1（1.4.3），非文字 UI 边界 3:1（1.4.11）。
