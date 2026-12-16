@@ -1578,6 +1578,37 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
 }
 `
 
+    /* ---------- 1.10.0: compositor pointer light, restored 01 parallax, hot-path slimming ---------- */
+    const EF200_CSS = `
+/* 1.10.0: the spotlight gets its own 760px plate. The pointer now moves a transform (compositor),
+   not a full-screen radial-gradient repaint / root CSS variable (which invalidated 22k nodes). */
+html[data-dsh-endfield] .ef-hud .ef-light{
+  position:absolute; left:0; top:0; width:760px; height:760px; pointer-events:none;
+  background:radial-gradient(380px circle at 50% 50%, color-mix(in srgb,var(--ef-accent) 7%,transparent), transparent 72%)!important;
+  transform:translate3d(calc(var(--ef-mx, 50vw) - 380px), calc(var(--ef-my, 40vh) - 380px), 0);
+  will-change:transform; opacity:1;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-light{
+  background:radial-gradient(380px circle at 50% 50%, color-mix(in srgb,var(--ef-accent-deep) 28%,transparent), transparent 72%)!important;
+  opacity:0; transition:opacity .22s linear;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud[data-ef-pointer="live"] .ef-light{opacity:1}
+
+/* 1.10.0: .ef-glow is now only the typographic layer (giant 01) — never multiply its opacity by the
+   spotlight fade. 1.5–1.9 set opacity:0 on this wrapper, so the 01 vanished whenever the pointer rested. */
+html[data-dsh-endfield] .ef-hud .ef-glow{background:none!important;opacity:1!important;transition:none!important}
+
+/* restored from 1.3.0: 01 floats a few pixels against the pointer (x ±12px, y ±9px), settling back at rest. */
+html[data-dsh-endfield] .ef-hud .ef-glow::before{transition:transform .28s cubic-bezier(.16,1,.3,1);will-change:transform}
+html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
+  transform:translate3d(calc(var(--ef-nx,0) * 12px), calc(var(--ef-ny,0) * 9px), 0);
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-dsh-endfield] .ef-hud .ef-light{transition:none}
+  html[data-dsh-endfield] .ef-hud .ef-glow::before{transform:none!important;transition:none!important}
+}
+`
+
     return {
       apply(ctx) {
         let tokens = null
@@ -1596,10 +1627,10 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         ].join('\n')
 
         function ensureStyle() {
-          if (styleEl) return
+          if (styleEl && styleEl.isConnected) return
           styleEl = document.createElement('style')
           styleEl.setAttribute('data-dsh-endfield-theme', '')
-          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS + '\n' + EF180_CSS + '\n' + EF190_CSS
+          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS + '\n' + EF180_CSS + '\n' + EF190_CSS + '\n' + EF200_CSS
           document.head.appendChild(styleEl)
         }
         let mo = null
@@ -1640,12 +1671,12 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         }
         let restyleTimers = []
         function scheduleRestyle() {
+          if (restyleTimers.length) return
           const run = () => {
-            if (!on || !styleEl) return
-            styleEl.remove(); styleEl = null; ensureStyle()
+            if (!on) return
+            if (!styleEl || !styleEl.isConnected) { styleEl = null; ensureStyle() }
           }
           restyleTimers.push(requestAnimationFrame(run))
-          restyleTimers.push(setTimeout(run, 80))
           restyleTimers.push(setTimeout(run, 600))
         }
         function clearRestyle() {
@@ -1661,7 +1692,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
           hud.className = 'ef-hud'
           hud.setAttribute('data-ef-hud', '1')
           hud.setAttribute('aria-hidden', 'true')
-          ;['ef-tick', 'ef-brackets', 'ef-hatch', 'ef-bar', 'ef-rail', 'ef-progress', 'ef-glow'].forEach((cls) => {
+          ;['ef-tick', 'ef-brackets', 'ef-hatch', 'ef-bar', 'ef-rail', 'ef-progress', 'ef-light', 'ef-glow'].forEach((cls) => {
             const el = document.createElement('i')
             el.className = cls
             hud.appendChild(el)
@@ -1701,6 +1732,13 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         }
         /* 0.61.0: scroll progress hairline + new-item entrance + boot wipe */
         let efScrollBound = false
+        let efScrollRaf = 0
+        let efHeaderCache = null
+        function getEfHeader() {
+          try { if (efHeaderCache && efHeaderCache.isConnected) return efHeaderCache } catch (err) {}
+          efHeaderCache = document.querySelector('[data-slot="conversation.header"] > header')
+          return efHeaderCache
+        }
         function updateEfScrollProgress() {
           try {
             if (!on || !hudEl) return
@@ -1710,13 +1748,17 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
             const max = sc.scrollHeight - sc.clientHeight
             const ratio = max > 0 ? Math.min(1, Math.max(0, sc.scrollTop / max)) : 0
             bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')'
-            document.documentElement.style.setProperty('--ef-scroll', ratio.toFixed(4))
+            /* scope the custom property to the header (it has only a handful of descendants). */
+            const hdr = getEfHeader()
+            if (hdr) hdr.style.setProperty('--ef-scroll', ratio.toFixed(4))
           } catch (err) {}
         }
         function efOnScroll(e) {
           try {
             const t = e.target
-            if (t && typeof t.className === 'string' && t.className.indexOf('scrollBody') >= 0) updateEfScrollProgress()
+            if (!t || typeof t.className !== 'string' || t.className.indexOf('scrollBody') < 0) return
+            if (efScrollRaf) return
+            efScrollRaf = requestAnimationFrame(() => { efScrollRaf = 0; updateEfScrollProgress() })
           } catch (err) {}
         }
         function bindEfScrollProgress() {
@@ -1728,6 +1770,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
           updateEfScrollProgress()
         }
         function unbindEfScrollProgress() {
+          if (efScrollRaf) { cancelAnimationFrame(efScrollRaf); efScrollRaf = 0 }
           if (efScrollBound) {
             efScrollBound = false
             document.removeEventListener('scroll', efOnScroll, true)
@@ -1747,6 +1790,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
               for (const rec of records) {
                 for (const node of rec.addedNodes) {
                   if (!node || node.nodeType !== 1) continue
+                  if ((node.matches && node.matches('[class*="WOwLGG_titleGroup"]')) || (node.querySelector && node.querySelector('[class*="WOwLGG_titleGroup"]'))) stampHeroWordmark()
                   const list = []
                   if (node.matches && node.matches('[class*="_flowItem"]')) list.push(node)
                   if (node.querySelectorAll) for (const el of node.querySelectorAll('[class*="_flowItem"]')) list.push(el)
@@ -1782,16 +1826,31 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
           if (!efClockTimer) efClockTimer = setInterval(efStampClock, 1000)
         }
         let efCursorTimer = 0
-        function efOnPointerMove(e) {
+        let efPointerFrame = 0
+        let efPointerX = 0
+        let efPointerY = 0
+        function efApplyPointer() {
+          efPointerFrame = 0
           try {
             if (!on || !hudEl) return
-            hudEl.style.setProperty('--ef-mx', e.clientX + 'px')
-            hudEl.style.setProperty('--ef-my', e.clientY + 'px')
+            const x = efPointerX
+            const y = efPointerY
+            const ew = window.innerWidth || 1
+            const eh = window.innerHeight || 1
+            /* one coalesced write per animation frame, on the light HUD only */
+            hudEl.style.setProperty('--ef-mx', x + 'px')
+            hudEl.style.setProperty('--ef-my', y + 'px')
+            /* 1.10.0 restored 01 parallax: normalized pointer delta, ±1 at the screen edges. */
+            hudEl.style.setProperty('--ef-nx', ((x / ew) * 2 - 1).toFixed(3))
+            hudEl.style.setProperty('--ef-ny', ((y / eh) * 2 - 1).toFixed(3))
             if (hudEl.getAttribute('data-ef-pointer') !== 'live') hudEl.setAttribute('data-ef-pointer', 'live')
-            /* 1.9.0: cursor-proximity on the header watermark (skipped when motion is reduced). */
+            /* 1.9.0 cursor proximity: custom props sit on the header, never the root (22k-node invalidation). */
             if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-              document.documentElement.style.setProperty('--ef-gx', e.clientX + 'px')
-              document.documentElement.style.setProperty('--ef-gy', e.clientY + 'px')
+              const hdr = getEfHeader()
+              if (hdr) {
+                hdr.style.setProperty('--ef-gx', x + 'px')
+                hdr.style.setProperty('--ef-gy', y + 'px')
+              }
               if (document.documentElement.getAttribute('data-ef-pointer') !== 'live') document.documentElement.setAttribute('data-ef-pointer', 'live')
             }
             if (efCursorTimer) clearTimeout(efCursorTimer)
@@ -1799,6 +1858,14 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
               if (hudEl) hudEl.removeAttribute('data-ef-pointer')
               document.documentElement.removeAttribute('data-ef-pointer')
             }, 1800)
+          } catch (err) {}
+        }
+        function efOnPointerMove(e) {
+          try {
+            if (!on || !hudEl) return
+            efPointerX = e.clientX
+            efPointerY = e.clientY
+            if (!efPointerFrame) efPointerFrame = requestAnimationFrame(efApplyPointer)
           } catch (err) {}
         }
         function startEfPointerGlow() {
@@ -1809,10 +1876,13 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         /* 1.9.0: tiny tok/s oscilloscope. Reads only the rendered speed chip; no synthetic numbers. */
         let efScopeTimer = 0
         let efScopeSamples = []
+        let efScopeLab = null
+        let efScopeLive = null
         function efScopeStep() {
           try {
             if (!on) return
-            const lab = document.querySelector('[class*="hNGZaa_label"]')
+            let lab = efScopeLab
+            if (!lab || !lab.isConnected) { lab = document.querySelector('[class*="hNGZaa_label"]'); efScopeLab = lab }
             const pill = lab && lab.closest('[class*="hNGZaa_pill"]')
             if (!pill) { efScopeSamples.length = 0; return }
             let svg = pill.querySelector(':scope > .ef-scope')
@@ -1837,18 +1907,21 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
             efScopeSamples.push(value); if (efScopeSamples.length > 24) efScopeSamples.shift()
             const max = Math.max(1, ...efScopeSamples)
             const pts = efScopeSamples.map((v, i) => ((i / 23) * 32).toFixed(2) + ',' + (11 - Math.sqrt(v / max) * 9).toFixed(2)).join(' ')
-            const line = svg.querySelector('.ef-scope-line'); if (line) line.setAttribute('points', pts)
-            svg.setAttribute('data-ef-live', running ? '1' : '0')
+            const line = svg.querySelector('.ef-scope-line')
+            if (line && line.getAttribute('points') !== pts) line.setAttribute('points', pts)
+            if (efScopeLive !== running) { efScopeLive = running; svg.setAttribute('data-ef-live', running ? '1' : '0') }
           } catch (err) {}
         }
         function startEfScope() {
           if (efScopeTimer) return
-          efScopeTimer = setInterval(efScopeStep, 180)
+          efScopeTimer = setInterval(efScopeStep, 240)
           efScopeStep()
         }
         function stopEfScope() {
           if (efScopeTimer) { clearInterval(efScopeTimer); efScopeTimer = 0 }
           efScopeSamples.length = 0
+          efScopeLab = null
+          efScopeLive = null
           document.querySelectorAll('.ef-scope').forEach((n) => n.remove())
         }
         /* 1.6.0: click pulse only (no reticle / no parallax / no send sweep) */
@@ -1895,8 +1968,12 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         }
         /* 1.1.0: big gutter numeral reflects the active view tab index (real data) */
         let efTabNoWatch = null
+        let efTabNoRaf = 0
+        function scheduleEfTabNo() {
+          if (efTabNoRaf) return
+          efTabNoRaf = requestAnimationFrame(() => { efTabNoRaf = 0; if (on) updateEfTabNo() })
+        }
         function updateEfTabNo() {
-          stampHeroWordmark()
           try {
             if (!hudEl) return
             const glow = hudEl.querySelector('.ef-glow')
@@ -1914,8 +1991,9 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
         }
         function startEfTabNoWatch() {
           updateEfTabNo()
+          stampHeroWordmark()
           if (efTabNoWatch) return
-          efTabNoWatch = new MutationObserver(updateEfTabNo)
+          efTabNoWatch = new MutationObserver(scheduleEfTabNo)
           efTabNoWatch.observe(document.body, { attributes: true, attributeFilter: ['aria-selected'], childList: true, subtree: true })
         }
         let bootWiped = false
@@ -1948,8 +2026,8 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.9.0'
-          console.info('[endfield-theme] v1.9.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.10.0'
+          console.info('[endfield-theme] v1.10.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -1969,12 +2047,15 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
           if (efPointerBound) { efPointerBound = false; document.removeEventListener('pointermove', efOnPointerMove) }
           if (efTabNoWatch) { try { efTabNoWatch.disconnect() } catch (err) {} efTabNoWatch = null }
           if (efCursorTimer) { clearTimeout(efCursorTimer); efCursorTimer = 0 }
+          if (efPointerFrame) { cancelAnimationFrame(efPointerFrame); efPointerFrame = 0 }
+          if (efTabNoRaf) { cancelAnimationFrame(efTabNoRaf); efTabNoRaf = 0 }
           stopEfClickPing()
           stopEfScope()
           document.documentElement.removeAttribute('data-ef-pointer')
           document.documentElement.style.removeProperty('--ef-gx')
           document.documentElement.style.removeProperty('--ef-gy')
           document.documentElement.style.removeProperty('--ef-scroll')
+          if (efHeaderCache) { efHeaderCache.style.removeProperty('--ef-gx'); efHeaderCache.style.removeProperty('--ef-gy'); efHeaderCache.style.removeProperty('--ef-scroll'); efHeaderCache = null }
           console.info('[endfield-theme] off')
         }
         function setEnabled(next, persist) {
@@ -2149,7 +2230,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"][data-ef-pointer="live"] [da
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.9.0)')
+    console.info('[endfield-theme] module registered (v1.10.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
