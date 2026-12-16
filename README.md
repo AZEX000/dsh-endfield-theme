@@ -1,6 +1,6 @@
 # Harness Editorial for DeepSeek Harness
 
-冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.9.0**。
+冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.10.0**。
 从早期 Endfield 试验演化而来：现在的可见字标是 **HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 仅作兼容保留。
 
 ## 1.8.0 色彩：冷锻（Cold Forge）
@@ -21,6 +21,15 @@
 - 正文：Archivo / Noto Sans SC 常规字重
 
 Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`fonts/` 里留着原 woff2 和 OFL 许可。
+
+## 1.10.0 性能优化 + 01 视差回归
+
+- **指针灯光改用合成层**：新增 760×760 `.ef-light` 小画板，`transform: translate3d(...)` 由鼠标驱动；不再每帧重绘全屏 radial-gradient。`.ef-glow` 只保留巨型 `01` 的排版层（`background:none`），灯光淡出不再把 01 一起隐藏。
+- **CSS 变量不再写到 root**：`--ef-gx/--ef-gy` 只写到 header，`--ef-scroll` 只写到 header，HUD 的 `--ef-mx/--ef-my/--ef-nx/--ef-ny` 只影响 8 个 HUD 子节点。原来在 22,271 节点的页面上改 root var 会全树 style invalidation。
+- **pointer / scroll / observer 合帧**：pointermove 与 scroll 用 rAF 合并（原来每个事件都写 4–5 个 var）；`efTabNoWatch` 改成 rAF 调度；hero title 只在初始和新增 `.WOwLGG_titleGroup` 节点时查询，不再在每次聊天流式 mutation 时全页 query。
+- **少做重复样式工作**：`scheduleRestyle` 不再每次 paint 把 style 元素删掉重插 3 次；只在进行中样式丢失时补回。scope 间隔 180→240ms，折线未变时不写 points，缓存 label。
+- **恢复 1.3 的 01 视差**：`--ef-nx/--ef-ny` 重新写入；指针 live 时 `.ef-glow::before` `translate3d(nx*12px, ny*9px,0)`，`.28s cubic-bezier(.16,1,.3,1)`，停 1.8s 回到中心。idle 时 01 仍然可见（此前 light 下和光一起 opacity:0）。
+- QA：`docs/QA-1.10.0.md`；截图 `theme_v110_01_restored.webp`。
 
 ## 1.9.0 细节 + 数据动效
 
@@ -45,9 +54,9 @@ Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`
 
 ## 安装
 
-1. 解压 `dsh-endfield-theme-1.9.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
+1. 解压 `dsh-endfield-theme-1.10.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
 2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 的会话执行 `install_bundle`（绝对路径）。
 3. 在插件页启用即可；右下角 EF 面板可开/关、浅/深切换。
 4. 停用或卸载即可还原；不需要重启，不需要 npm install。
 
-实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.9.0 QA 见 `docs/QA-1.9.0.md`。
+实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.10.0 QA 见 `docs/QA-1.10.0.md`。
