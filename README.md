@@ -1,19 +1,38 @@
 # Harness Editorial for DeepSeek Harness
 
-暖纸、墨黑与信号橙的编辑式 Web UI 主题（v1.6.0）。这是从早期 Endfield 试验演化来的版本——**可见字标已改成 HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 与 `data-dsh-endfield` 只为兼容而保留。
+冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.7.0**。
+从早期 Endfield 试验演化而来：现在的可见字标是 **HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 仅作兼容保留。
+
+## 1.7.0 色彩：冷锻（Cold Forge）
+
+- **60% 主色：冷钢蓝** `#E8EFF1`（hue 193）——整个工作纸面；面板 `#F7FAFB`、layer-2 `#D7E2E6`。
+- **30% 辅助色：石墨黑** `#0C171D`（hue 201）——浅色主题左侧命令栏、正文墨色 `#0A151A` 与细线；和主色同属冷侧。
+- **10% 强调色：信号橙** `#F26B1D`（hue 22）——和冷钢蓝在色轮上相差 171°，是近互补对顶。只做填充：当前 tab、新会话、发送、焦点标记。
+  `accent-deep #9A3600` 是橙色在纸上的深色形态，只用于聚光、细线和强调文字，不铺底。
+- 详细角色、面积预算和对比度写在 `docs/PALETTE.md`。60 / 30 / 10 是面积配额，橙色只做小面积事件。
+
+## 字体
+
+**Archivo**（可变字体，wght 100–900、wdth 62–125）一个 Latin 字体族包办字体系统；中文回退 Noto Sans SC / Microsoft YaHei UI。
+- 页眉 `HARNESS`：80px / 800 / wdth 112%
+- 巨型 `01`、主题切换字、新会话 `00`：800，压缩宽度
+- UI micro-label：大写、宽体 + 0.14–0.28em 字距
+- 正文：Archivo / Noto Sans SC 常规字重
+
+Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`fonts/` 里留着原 woff2 和 OFL 许可。
+
+## 其他
+
+- 页眉底部 `HARNESS` 字标、左上 `// HARNESS`、右侧竖排 rail、浮窗与 locale 都已换成 Harness Editorial；图标是切角「H」。
+- 交互：鼠标跟随的深橙聚光（停 1.8s 淡出）；点击可交互元素时 18px 方环脉冲（0.46s 放大淡出，520ms 清）；`prefers-reduced-motion` 下跳过。1.3 的准星、编号视差和发送光带保持收掉。
+- 键盘焦点 2px 墨色；细线：border-l1 3.25:1（装饰）、border-l2 6.63:1（控件 & focus）。
+- 右栏「塔台」的 10px「当前」chip 在浅色下用 accent-deep；深色保留原黄盘。
 
 ## 安装
 
-1. 解压 `dsh-endfield-theme-1.6.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
-2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 工具的人执行 `install_bundle`，`target` 填解压目录的绝对路径。
-3. 启用这个 bundle，主题立即生效。右下角 EF 面板可以开/关、切浅色/深色。
+1. 解压 `dsh-endfield-theme-1.7.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
+2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 的会话执行 `install_bundle`（绝对路径）。
+3. 在插件页启用即可；右下角 EF 面板可开/关、浅/深切换。
 4. 停用或卸载即可还原；不需要重启，不需要 npm install。
 
-## 里面有什么
-
-- **浅色 Harness Editorial**：纸 `#FFF8EF`、墨 `#100D09`、信号橙 `#F26B1D`、深橙 `#9A3600`；深色保留 `#191919` / `#FFFA00`。
-- **字体系统**：展示字 Instrument Serif（`Harness Serif`，normal + italic），界面字 Inter Tight（`Harness Sans`），数字/眉标 JetBrains Mono（`Harness Mono`）；中文回退 Noto Sans SC / Noto Serif SC。Latin 子集以 data URI 内嵌，附 OFL 许可，免构建。
-- 斜切页签、左栏巨型 `01 / 02 / 03`、页眉 86px 衬线 `HARNESS` 字标、顶栏与纸面同色、2px 墨色键盘焦点。
-- 指针跟随的深橙聚光（停 1.8s 淡出）；点击可交互元素时的 .46s 方环脉冲。1.3 的准星、编号视差和发送光带仍保持收掉。
-
-实现说明在 `docs/DESIGN.md`，逐版变化在 `CHANGELOG.md`，对比度依据在 `docs/CONTRAST.md`，1.6.0 QA 见 `docs/QA-1.6.0.md`。
+实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.7.0 QA 见 `docs/QA-1.7.0.md`。
