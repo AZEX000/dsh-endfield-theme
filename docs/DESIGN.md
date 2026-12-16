@@ -3,7 +3,12 @@
 > 面向维护者。用户视角的用法见 `README.md`；逐版差异见 `CHANGELOG.md`。
 > 设计语汇来自桌面「图书馆」里的 `arknights-ui-design` 规范，本文件只记录**落到代码上的取舍**。
 
-## 0. 当前 1.9.0 — 扫描随主题 + pin 让位 + tok/s scope + cursor proximity（2026-12-17）
+## 0. 当前 1.10.0 — 性能优化（compositor pointer light）+ 01 视差回归（2026-12-17）
+
+- **1.10.0 性能**：`.ef-light` 760px plate 用 transform 移动（不再全屏 radial/gradient 重绘）；`--ef-mx/my/nx/ny` 只写 HUD，`--ef-gx/gy` 和 `--ef-scroll` 只写 header — root 不再被 pointer/scroll 触发全树 style invalidate（当时 22,271 nodes）。pointer/scroll/observer 均用 rAF 合并；hero 查询移出每次 mutation；`scheduleRestyle` 不再删插 style 3 次；scope 240ms + diff。
+- **恢复 01**：`.ef-glow` 的 `opacity:0`（1.5 给 spotlight 留下的副作用）被拆掉，light idle 不再把 01 隐藏；`--ef-nx/--ef-ny` 重新写入，`::before` transform ±12px/±9px + .28s transition，idle 回中。
+
+## 0.1 1.9.0 — 扫描随主题 + pin 让位 + tok/s scope + cursor proximity（2026-12-17）
 
 - **1.9.0 fix**：旧浅色扫描 `rgba(201,180,0)` → `rgba(var(--ef-accent-rgb))`；sidebar `panelEntry` hover 时 counter `right:34px`，余出 28px pin 按钮。
 - **tok/s oscilloscope**：`.hNGZaa_pill` 内追加 32×12 SVG；JS 每 180ms 读 `hNGZaa_label` 真实值，24 点；靠 `V4vHZW_running` 判活；静止归零；reduced-motion 隐藏。
