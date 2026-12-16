@@ -1,6 +1,14 @@
-# Harness Editorial · Cold Forge（冷锻）· 1.8.0
+# Harness Editorial · Cold Forge（冷锻）· 1.9.0
 
 一个 DSH Web UI 主题 bundle：冷钢蓝工作纸面、石墨命令栏、单一信号橙、Archivo 工业宽体、机械短动效。
+
+## 1.9.0 细节修复与数据动效
+
+- **扫描线随主题**：EF 面板、tab、pre 的 hover 扫描 line 不再用浅色硬编码 `rgba(201,180,0)`，统一 `rgba(var(--ef-accent-rgb),…)`。
+- **侧栏编号 vs pin**：`.panelEntry::after` 在 hover 时 `right:34px`，pin 按钮保持右侧；数字仍显示。
+- **tok/s 示波器**：`.hNGZaa_pill` 尾部的 SVG `.ef-scope`；从 `hNGZaa_label` 读实际 tok/s，按 `.V4vHZW_running` 判活，180ms 一次取 24 点。没数据时平线；reduced-motion 隐藏。
+- **页眉 HARNESS cursor proximity**：`html[data-ef-pointer=live]` 时 watermark 用 `background-clip:text` 的 radial 橙色高光跟随指针；1.8s idle 移除；reduced-motion 不设置。
+- 保持 1.8.0 的深色 Cold Forge、字里开窗、block wipe、pointer glow、click pulse。
 
 ## 1.8.0 新动效：字里开窗 + block wipe
 
@@ -34,7 +42,7 @@
 
 ## 安装
 
-解压 `dsh-endfield-theme-1.8.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
+解压 `dsh-endfield-theme-1.9.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
 
 ## 限制
 
