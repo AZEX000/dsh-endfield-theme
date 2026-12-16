@@ -15,7 +15,7 @@ var __efModule = ({
       '--dsw-alias-bg-overlay': '#FFFFFF',
       '--dsw-alias-border-l1': '#D9D9D3',
       '--dsw-alias-border-l2': '#C2C2BA',
-      '--dsw-alias-brand-primary': '#FFFA00',
+      '--dsw-alias-brand-primary': 'var(--ef-accent)',
       '--dsw-alias-label-primary': '#161616',
       '--dsw-alias-label-secondary': '#565650',
       '--dsw-alias-state-error-primary': '#C0281F',
@@ -23,9 +23,9 @@ var __efModule = ({
       '--dsw-alias-state-success-primary': '#1E7A4D',
       '--dsw-alias-state-warn-primary': '#A8730A',
       '--dsw-specific-sidebar-fill': '#EDEDE7',
-      '--dsw-alias-button-primary-fill': '#FFFA00',
-      '--dsw-alias-button-primary-hover': '#EEE800',
-      '--dsw-alias-button-primary-dimmed': '#A8A400',
+      '--dsw-alias-button-primary-fill': 'var(--ef-accent)',
+      '--dsw-alias-button-primary-hover': 'var(--ef-accent-hover)',
+      '--dsw-alias-button-primary-dimmed': 'var(--ef-accent-dim)',
       '--dsw-alias-button-contrast-fill': '#161616'
     }
     const DARK = {
@@ -35,7 +35,7 @@ var __efModule = ({
       '--dsw-alias-bg-overlay': '#101010',
       '--dsw-alias-border-l1': '#3A3A34',
       '--dsw-alias-border-l2': '#4C4C44',
-      '--dsw-alias-brand-primary': '#FFFA00',
+      '--dsw-alias-brand-primary': 'var(--ef-accent)',
       '--dsw-alias-label-primary': '#ECECE6',
       '--dsw-alias-label-secondary': '#9C9C92',
       '--dsw-alias-state-error-primary': '#FF6A5C',
@@ -43,8 +43,8 @@ var __efModule = ({
       '--dsw-alias-state-success-primary': '#7AC9A0',
       '--dsw-alias-state-warn-primary': '#E8B24A',
       '--dsw-specific-sidebar-fill': '#171716',
-      '--dsw-alias-button-primary-fill': '#FFFA00',
-      '--dsw-alias-button-primary-hover': '#EEE800',
+      '--dsw-alias-button-primary-fill': 'var(--ef-accent)',
+      '--dsw-alias-button-primary-hover': 'var(--ef-accent-hover)',
       '--dsw-alias-button-primary-dimmed': '#6E6A00',
       '--dsw-alias-button-contrast-fill': '#161616'
     }
@@ -55,8 +55,8 @@ var __efModule = ({
       '--dsw-corner-shape:square',
       '--dsw-elevation-soft:none', '--dsw-elevation-panel:none', '--dsw-elevation-prominent:none',
       '--dsw-elevation-stroke-color:transparent',
-      '--dsw-focus-ring-color:#FFFA00',
-      '--dsw-focus-ring-width:1px',
+      '--dsw-focus-ring-color:var(--ef-focus)',
+      '--dsw-focus-ring-width:2px',
       '--dsw-font-family:"Bahnschrift","Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif'
     ]
 
@@ -77,7 +77,7 @@ var __efModule = ({
           ".ef-row:active{transform:translateY(1px)}",
           ".ef-dock-btn:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,transparent)}",
           ".ef-dock-btn:active{transform:translateY(1px)}",
-          ".ef-row:focus-visible,.ef-dock-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}",
+          ".ef-row:focus-visible,.ef-dock-btn:focus-visible{outline:2px solid var(--ef-focus);outline-offset:2px}",
           "@media (prefers-reduced-motion:reduce){.ef-row,.ef-dock-btn{transition:none}.ef-row:active,.ef-dock-btn:active{transform:none}}",
           /* 0.55.0: 方案 A 只作用于我们自己的节点——EF 面板四角 10px 斜切 + 0.7px 描边（drop-shadow 法，不改 DOM） */
           ".ef-dock-panel{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);filter:drop-shadow(0 0 .7px var(--dsw-alias-label-primary)) drop-shadow(0 0 .7px var(--dsw-alias-label-primary))}",
@@ -125,28 +125,28 @@ html[data-dsh-endfield] .hfx-noise{display:none!important;opacity:0!important;}
 html[data-dsh-endfield] body{background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px)!important;background-size:22px 22px!important;background-attachment:fixed!important;font-family:var(--dsw-font-family)!important;}
 html[data-dsh-endfield] body[data-ds-dark-theme]{background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px)!important;}
 html[data-dsh-endfield] a{text-decoration-line:underline!important;text-decoration-color:#FFC400!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;}
-html[data-dsh-endfield] ::selection{background:#FFFA00!important;color:#161616!important;}
-html[data-dsh-endfield] :focus-visible{outline:1px solid #FFFA00!important;outline-offset:1px!important;}
+html[data-dsh-endfield] ::selection{background:var(--ef-accent)!important;color:#161616!important;}
+html[data-dsh-endfield] :focus-visible{outline:2px solid var(--ef-focus)!important;outline-offset:2px!important;}
 html[data-dsh-endfield] .ef-dead-composer{border-radius:0!important;box-shadow:none!important;border:1px solid var(--dsw-alias-border-l1)!important;}
-html[data-dsh-endfield] .ef-dead-composer:focus-within{border-color:#FFFA00!important;}
+html[data-dsh-endfield] .ef-dead-composer:focus-within{border-color:var(--ef-focus)!important;}
 
 /* ---------- reference-level polish: block tabs, block nav, ink buttons ---------- */
 html[data-dsh-endfield] [role="tab"][aria-selected="true"]{
-  background:#FFFA00!important;color:#161616!important;border:1px solid #161616!important;
+  background:var(--ef-accent)!important;color:#161616!important;border:1px solid #161616!important;
   border-radius:0!important;letter-spacing:.06em!important;font-weight:700!important;box-shadow:none!important;
 }
 html[data-dsh-endfield] [role="tab"]{border-radius:0!important;letter-spacing:.04em!important;}
-html[data-dsh-endfield] [role="tab"]:hover{background:rgba(255,250,0,.22)!important;color:inherit!important;}
+html[data-dsh-endfield] [role="tab"]:hover{background:rgba(var(--ef-accent-rgb),.22)!important;color:inherit!important;}
 html[data-dsh-endfield] nav [role="link"][aria-current="page"],
 html[data-dsh-endfield] nav [aria-current="page"]{
-  background:#FFFA00!important;color:#161616!important;border-radius:0!important;box-shadow:inset 3px 0 0 #161616!important;
+  background:var(--ef-accent)!important;color:#161616!important;border-radius:0!important;box-shadow:inset 3px 0 0 #161616!important;
 }
 html[data-dsh-endfield] aside a:hover,
-html[data-dsh-endfield] aside button:hover{background:rgba(255,250,0,.18)!important;}
+html[data-dsh-endfield] aside button:hover{background:rgba(var(--ef-accent-rgb),.18)!important;}
 html[data-dsh-endfield] button{letter-spacing:.02em;}
 html[data-dsh-endfield] button[data-variant="primary"],
-html[data-dsh-endfield] [data-tone="brand"]{background:#FFFA00!important;color:#161616!important;border:1px solid #161616!important;}
-html[data-dsh-endfield] button[data-variant="primary"]:hover{background:#EEE800!important;}
+html[data-dsh-endfield] [data-tone="brand"]{background:var(--ef-accent)!important;color:#161616!important;border:1px solid #161616!important;}
+html[data-dsh-endfield] button[data-variant="primary"]:hover{background:var(--ef-accent-hover)!important;}
 html[data-dsh-endfield] input,html[data-dsh-endfield] textarea{letter-spacing:.01em;}
 html[data-dsh-endfield] [data-slot="conversation.composer"] > *{border-radius:0!important;}
 html[data-dsh-endfield] h1,html[data-dsh-endfield] h2,html[data-dsh-endfield] h3{letter-spacing:.01em!important;}
@@ -155,11 +155,11 @@ html[data-dsh-endfield] [class*="bubble"]{border-radius:0!important;box-shadow:n
 /* ---------- 0.14.0: icon tiles / caption labels / hairline cards ---------- */
 html[data-dsh-endfield] [data-slot="sidebar.footer"] button,
 html[data-dsh-endfield] [class*="iconButton"]{border-radius:0!important;border:1px solid var(--dsw-alias-border-l1)!important;background:transparent!important;}
-html[data-dsh-endfield] [class*="iconButton"]:hover{background:#FFFA00!important;color:#161616!important;border-color:#161616!important;}
+html[data-dsh-endfield] [class*="iconButton"]:hover{background:var(--ef-accent)!important;color:#161616!important;border-color:#161616!important;}
 html[data-dsh-endfield] code,html[data-dsh-endfield] pre{border-radius:0!important;border:1px solid var(--dsw-alias-border-l1)!important;box-shadow:none!important;}
-html[data-dsh-endfield] pre{border-left:3px solid #FFFA00!important;}
+html[data-dsh-endfield] pre{border-left:3px solid var(--ef-accent)!important;}
 html[data-dsh-endfield] .ef-dead-dialog{border-radius:0!important;border:1px solid #161616!important;box-shadow:0 0 0 1px rgba(0,0,0,.06)!important;}
-html[data-dsh-endfield] [role="menuitem"]:hover,html[data-dsh-endfield] [role="option"]:hover{background:#FFFA00!important;color:#161616!important;}
+html[data-dsh-endfield] [role="menuitem"]:hover,html[data-dsh-endfield] [role="option"]:hover{background:var(--ef-accent)!important;color:#161616!important;}
 html[data-dsh-endfield] ::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45)!important;border-radius:0!important;}
 
 
@@ -185,7 +185,7 @@ html[data-dsh-endfield] .ef-dead-dialog::after{
   background:var(--dsw-alias-bg-layer-1);
   clip-path:polygon(9.4px 0,calc(100% - 9.4px) 0,100% 9.4px,100% calc(100% - 9.4px),calc(100% - 9.4px) 100%,9.4px 100%,0 calc(100% - 9.4px),0 9.4px);
 }
-html[data-dsh-endfield] .ef-dead-composer:focus-within::before{background:#FFFA00!important;}
+html[data-dsh-endfield] .ef-dead-composer:focus-within::before{background:var(--ef-focus)!important;}
 /* 0.27.1: 0.18.1–0.27.0 CSS removed (composer toolbar click regression). Only 0.14/0.17 remain. */
 
 /* ---------- 0.28.0: restored polish (all non-interactive; composer untouched) ---------- */
@@ -260,7 +260,7 @@ html[data-dsh-endfield] code:not(pre code){
 }
 html[data-dsh-endfield] .md-link,html[data-dsh-endfield] .markdown-body a{
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;
-  text-decoration-color:color-mix(in srgb,#FFFA00 70%,currentColor)
+  text-decoration-color:color-mix(in srgb,var(--ef-accent) 70%,currentColor)
 }
 
 
@@ -269,7 +269,7 @@ html[data-dsh-endfield] .ef-row::after,
 html[data-dsh-endfield] [role="tab"]::after,
 html[data-dsh-endfield] pre::after{
   content:'';position:absolute;left:0;top:0;height:100%;width:0;pointer-events:none;z-index:3;
-  background: linear-gradient(90deg,rgba(255,250,0,0) 0%, rgba(255,250,0,.03) 40%, rgba(255,250,0,.08) 60%,rgba(255,250,0,.18) 74%, rgba(255,250,0,.38) 84%, rgba(255,250,0,.54) 90%,rgba(255,250,0,.70) 95%, rgba(255,250,0,.82) 100%) !important;
+  background: linear-gradient(90deg,rgba(var(--ef-accent-rgb),0) 0%, rgba(var(--ef-accent-rgb),.03) 40%, rgba(var(--ef-accent-rgb),.08) 60%,rgba(var(--ef-accent-rgb),.18) 74%, rgba(var(--ef-accent-rgb),.38) 84%, rgba(var(--ef-accent-rgb),.54) 90%,rgba(var(--ef-accent-rgb),.70) 95%, rgba(var(--ef-accent-rgb),.82) 100%) !important;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] .ef-row::after,
 html[data-dsh-endfield][data-ds-theme-source="light"] [role="tab"]::after,
@@ -427,11 +427,11 @@ html[data-dsh-endfield] [role="treeitem"][data-row-key^="session:"]{
   box-shadow:none!important;
 }
 html[data-dsh-endfield] [role="treeitem"][data-row-key^="session:"]:hover{
-  background:rgba(255,250,0,.14)!important;
+  background:rgba(var(--ef-accent-rgb),.14)!important;
 }
 html[data-dsh-endfield] [role="treeitem"][data-row-key^="session:"][aria-selected="true"],
 html[data-dsh-endfield] [role="treeitem"][data-row-key^="session:"].wnFoaW_selected{
-  background:#FFFA00!important;
+  background:var(--ef-accent)!important;
   color:#161616!important;
   box-shadow:inset 3px 0 0 #161616!important;
 }
@@ -473,7 +473,7 @@ html[data-dsh-endfield] [data-clock="end"]:has([class*="timeEnd"]) button{
   transition:background-color .12s linear,color .12s linear;
 }
 html[data-dsh-endfield] [data-clock="end"]:has([class*="timeEnd"]) button:hover{
-  background:rgba(255,250,0,.16)!important;
+  background:rgba(var(--ef-accent-rgb),.16)!important;
   color:var(--dsw-alias-label-primary,#161616)!important;
 }
 html[data-dsh-endfield] [data-clock="end"]:has([class*="timeEnd"]) svg{width:14px!important;height:14px!important}
@@ -482,7 +482,7 @@ html[data-dsh-endfield] [data-clock="end"]:has([class*="timeEnd"]) svg{width:14p
 /* ---------- 0.34.0: markdown body only (semantic tags, no chrome hooks) ---------- */
 html[data-dsh-endfield] blockquote{
   margin:10px 0!important;padding:2px 0 2px 12px!important;
-  border-left:3px solid var(--dsw-alias-brand-primary,#FFFA00)!important;
+  border-left:3px solid var(--dsw-alias-brand-primary,var(--ef-accent))!important;
   border-radius:0!important;background:transparent!important;
   color:var(--dsw-alias-label-secondary,#9A9A90)!important;
 }
@@ -502,7 +502,7 @@ html[data-dsh-endfield] th{
   font-weight:600!important;letter-spacing:.02em;
 }
 
-.ef-hud .ef-bar{position:absolute;top:0;left:0;right:0;bottom:auto;height:3px;background:linear-gradient(90deg,#FF2FA0 0 28%,#FFFA00 28% 72%,#35E0E0 72% 100%);}
+.ef-hud .ef-bar{position:absolute;top:0;left:0;right:0;bottom:auto;height:3px;background:linear-gradient(90deg,#FF2FA0 0 28%,var(--ef-accent) 28% 72%,#35E0E0 72% 100%);}
 
 /* ---------- 0.35.0: 新会话按钮方块化（真实节点） ---------- */
 html[data-dsh-endfield] button[class*="newSession"]{
@@ -513,7 +513,7 @@ html[data-dsh-endfield] button[class*="newSession"]{
   transition:background-color .12s linear,border-color .12s linear!important;
 }
 html[data-dsh-endfield] button[class*="newSession"]:hover{
-  background:color-mix(in srgb,#FFFA00 14%,transparent)!important;
+  background:color-mix(in srgb,var(--ef-accent) 14%,transparent)!important;
   border-color:currentColor!important;
 }
 html[data-dsh-endfield] button[class*="newSession"]:active{transform:none!important;}
@@ -552,7 +552,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="sidebarCol"]{
   --dsw-alias-hovercard-bg:#1B1B19;
   --dsw-alias-button-contrast-fill:#ECECE6;
   --dsw-alias-button-primary-dimmed:#6E6A00;
-  --dsw-alias-button-primary-hover:#EEE800;
+  --dsw-alias-button-primary-hover:var(--ef-accent-hover);
   --dsw-specific-input-major:#1B1B19;
   --dsw-specific-sidebar-fill:#101110;
   background:#101110!important;
@@ -565,21 +565,21 @@ html[data-dsh-endfield] [class*="userStack"] > [class*="bubble"]{
   background:color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, var(--dsw-alias-bg-layer-1))!important;
   color:var(--dsw-alias-label-primary)!important;
   border:1px solid var(--dsw-alias-border-l2)!important;
-  border-left:3px solid #FFFA00!important;
+  border-left:3px solid var(--ef-accent)!important;
   border-radius:0!important;
   box-shadow:none!important;
 }
 
 /* C. composer primary send button = yellow block; hover inverts (short mechanical swap) */
 html[data-dsh-endfield] [data-slot="conversation.composer.bar"] [class*="_primary"]{
-  background:#FFFA00!important;
+  background:var(--ef-accent)!important;
   color:#161616!important;
   border:1px solid #161616!important;
   border-radius:0!important;
   transition:background-color .16s linear,color .16s linear,border-color .16s linear,transform .06s linear;
 }
 html[data-dsh-endfield] [data-slot="conversation.composer.bar"] [class*="_primary"]:hover{
-  background:#161616!important;color:#FFFA00!important;border-color:#FFFA00!important;
+  background:#161616!important;color:var(--ef-accent)!important;border-color:var(--ef-accent)!important;
 }
 html[data-dsh-endfield] [data-slot="conversation.composer.bar"] [class*="_primary"]:active{transform:translateY(1px)}
 
@@ -591,7 +591,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"],html[data-dsh-endfield][da
   --dsw-alias-link:#161616;
   --dsw-alias-label-deep-diving:#6B5D00;
   --dsw-alias-label-deep-diving-shimmer:#9E8B00;
-  --dsw-alias-state-business-primary:#A8A400;
+  --dsw-alias-state-business-primary:var(--ef-accent-dim);
   --dsw-alias-button-info-fill:#161616;
   --dsw-alias-button-info-hover:#000000;
   --dsw-alias-bg-layer-3:#E7E7E1;
@@ -604,16 +604,16 @@ html[data-dsh-endfield][data-ds-theme-source="dark"],html[data-dsh-endfield][dat
   --dsw-alias-label-tertiary:#8E8E84;
   --dsw-alias-label-caption:#828278;
   --dsw-alias-label-dimmed:#575750;
-  --dsw-alias-link:#FFFA00;
-  --dsw-alias-label-deep-diving:#FFFA00;
+  --dsw-alias-link:var(--ef-accent);
+  --dsw-alias-label-deep-diving:var(--ef-accent);
   --dsw-alias-label-deep-diving-shimmer:#A08A00;
-  --dsw-alias-state-business-primary:#FFFA00;
-  --dsw-alias-button-info-fill:#FFFA00;
-  --dsw-alias-button-info-hover:#EEE800;
+  --dsw-alias-state-business-primary:var(--ef-accent);
+  --dsw-alias-button-info-fill:var(--ef-accent);
+  --dsw-alias-button-info-hover:var(--ef-accent-hover);
   --dsw-alias-bg-layer-3:#2C2C28;
   --dsw-alias-border-l3:#55554C;
   --dsw-alias-border-l4:#66665D;
-  --dsw-alias-border-selected:#FFFA00;
+  --dsw-alias-border-selected:var(--ef-accent);
   --dsw-alias-label-primary-bluish:#ECECE6;
 }
 
@@ -648,7 +648,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"] [data-slot="conversation.he
   --dsw-alias-border-l1:#2F2F2A;
   --dsw-alias-border-l2:#48483F;
   --dsw-alias-bg-layer-2:#22221F;
-  --dsw-alias-interactive-bg-hover: rgba(255,250,0,.12);
+  --dsw-alias-interactive-bg-hover: rgba(var(--ef-accent-rgb),.12);
   background:#111110!important;
   color:#ECECE6!important;
 }
@@ -672,7 +672,7 @@ html[data-dsh-endfield] [data-slot="conversation.header"] > header::after{
   position:absolute; right:36px; bottom:-20px; z-index:-1;
   font-family:var(--ef-latin);
   font-weight:900; font-size:78px; line-height:1; letter-spacing:-.03em;
-  color:#FFFA00; opacity:.085; pointer-events:none;
+  color:var(--ef-accent); opacity:.085; pointer-events:none;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] [data-slot="conversation.header"] > header::after{
   color:var(--dsw-alias-label-primary); opacity:.055;
@@ -690,7 +690,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [data-slot="conversation.h
 
 /* K. sidebar blueprint hatch — per theme, on the always-present sidebarCol/root */
 html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="sidebarCol"] > div > div{
-  background-image:repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,250,0,.022) 12px 13px)!important;
+  background-image:repeating-linear-gradient(135deg, transparent 0 12px, rgba(var(--ef-accent-rgb),.022) 12px 13px)!important;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] [class*="sidebarCol"] > div > div{
   background-image:repeating-linear-gradient(135deg, transparent 0 12px, rgba(22,22,22,.022) 12px 13px)!important;
@@ -700,7 +700,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="sidebarCol"] > di
 .ef-theme-wipe{position:fixed;inset:0;z-index:2147482990;pointer-events:none;overflow:hidden;contain:strict}
 .ef-theme-wipe::before{
   content:"";position:absolute;top:0;bottom:0;left:0;width:46vw;
-  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,#FFFA00 18%,transparent) 45%,color-mix(in srgb,#FFFA00 70%,transparent) 92%,#FFFA00 99%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--ef-accent) 18%,transparent) 45%,color-mix(in srgb,var(--ef-accent) 70%,transparent) 92%,var(--ef-accent) 99%,transparent 100%);
   animation:ef-theme-wipe .5s cubic-bezier(.7,0,.2,1) both;
 }
 @keyframes ef-theme-wipe{from{transform:translateX(-100%)}to{transform:translateX(240vw)}}
@@ -767,7 +767,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hud .ef-rail{color:#8E8
   transform-origin:0 50%; transform:scaleX(0); opacity:.85; pointer-events:none;
   transition:transform .09s linear;
 }
-html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hud .ef-progress{background:#FFFA00}
+html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hud .ef-progress{background:var(--ef-accent)}
 html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-progress{background:#161616}
 
 /* E. new flow item entrance */
@@ -799,7 +799,7 @@ html[data-dsh-endfield] [class*="WOwLGG_titleGroup"] > span:first-child{
 }
 @keyframes ef-hero-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html[data-dsh-endfield] [class*="WOwLGG_previewBadge"]{
-  background:#FFFA00!important; color:#161616!important; border:1px solid #161616!important; border-radius:0!important;
+  background:var(--ef-accent)!important; color:#161616!important; border:1px solid #161616!important; border-radius:0!important;
   font-weight:700!important; align-self:flex-start!important; margin-top:4px!important;
 }
 html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
@@ -826,7 +826,7 @@ html[data-dsh-endfield] [class*="sidebarCol"] [class*="panelEntry"]:hover::after
 /* right hatch: slow amber scanner */
 .ef-hud .ef-hatch::after{
   content:""; position:absolute; left:0; right:0; top:-160px; height:160px; pointer-events:none;
-  background:linear-gradient(to bottom,transparent,color-mix(in srgb,#FFFA00 26%,transparent),transparent);
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--ef-accent) 26%,transparent),transparent);
   animation:ef-hatch-scan 6.8s linear infinite;
 }
 @keyframes ef-hatch-scan{from{transform:translateY(0)}to{transform:translateY(calc(100vh + 160px))}}
@@ -871,7 +871,7 @@ html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hud .ef-rail{color:#F4F
 /* yellow plate behind the hollow 00 — character-screen yellow slab */
 html[data-dsh-endfield] [class*="WOwLGG_stack"]::before{
   content:"";position:absolute;right:-26px;top:-160px;width:200px;height:132px;z-index:-2;
-  background:#FFFA00;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);pointer-events:none;
+  background:var(--ef-accent);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);pointer-events:none;
 }
 html[data-dsh-endfield] [class*="WOwLGG_stack"]::after{
   right:10px;top:-146px;font-size:116px;color:#161616!important;-webkit-text-stroke:0!important;opacity:1!important;z-index:-1
@@ -896,8 +896,8 @@ html[data-dsh-endfield] [class*="sidebarCol"] [class*="panelEntry"]:hover::after
 html[data-dsh-endfield] [data-slot="conversation.header"] > header::after{
   right:26px; bottom:-26px; font-size:96px; line-height:.9; letter-spacing:-.045em;
   color:transparent!important; opacity:1!important;
-  -webkit-text-stroke:1.3px #FFFA00;
-  background-image:repeating-linear-gradient(45deg,rgba(255,250,0,.58) 0 1.5px,transparent 1.5px 6px);
+  -webkit-text-stroke:1.3px var(--ef-accent);
+  background-image:repeating-linear-gradient(45deg,rgba(var(--ef-accent-rgb),.58) 0 1.5px,transparent 1.5px 6px);
   -webkit-background-clip:text; background-clip:text;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] [data-slot="conversation.header"] > header::after{
@@ -908,7 +908,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [data-slot="conversation.h
 
 /* 2 · top-left // ENDFIELD becomes a yellow tag */
 html[data-dsh-endfield] .ef-hud::before{
-  background:#FFFA00; color:#161616!important; opacity:1!important;
+  background:var(--ef-accent); color:#161616!important; opacity:1!important;
   padding:3px 6px 2px; line-height:1; font-size:9px!important; letter-spacing:.16em!important; font-weight:800!important;
 }
 
@@ -921,18 +921,18 @@ html[data-dsh-endfield] [class*="userStack"] > [class*="bubble"]{
 html[data-dsh-endfield] [class*="userStack"] > [class*="bubble"]::before{
   display:inline-flex; align-items:center; box-sizing:border-box; height:18px; width:max-content;
   padding:0 8px; margin:0 0 8px;
-  background:#FFFA00!important; color:#161616!important; opacity:1!important;
+  background:var(--ef-accent)!important; color:#161616!important; opacity:1!important;
   font-size:8px!important; line-height:1!important; letter-spacing:.16em!important; font-weight:800!important;
 }
 html[data-dsh-endfield] [class*="userStack"] > [class*="bubble"]::after{
   content:""; position:absolute; right:0; bottom:0; width:18px; height:18px; pointer-events:none;
-  border-right:3px solid #FFFA00; border-bottom:3px solid #FFFA00;
+  border-right:3px solid var(--ef-accent); border-bottom:3px solid var(--ef-accent);
 }
 
 /* 4 · composer: yellow triangle at top-right + localised eyebrow */
 html[data-dsh-endfield] [data-slot="conversation.composer.bar"] [class*="_card"]::after{
   content:""; position:absolute; top:-1px; right:-1px; width:26px; height:26px;
-  background:#FFFA00; clip-path:polygon(0 0,100% 0,100% 100%); pointer-events:none;
+  background:var(--ef-accent); clip-path:polygon(0 0,100% 0,100% 100%); pointer-events:none;
 }
 html[data-dsh-endfield] [data-slot="conversation.composer.bar"] [class*="_card"]::before{
   content:"// 指令输入 / COMMAND INPUT"!important; letter-spacing:.2em!important;
@@ -943,8 +943,8 @@ html[data-dsh-endfield] [class*="sidebarCol"] [class*="panelEntry"]::after{
   font-size:10px; font-weight:800; opacity:.5; letter-spacing:.06em;
 }
 html[data-dsh-endfield] button.wtg9ga_newSession{
-  background:#FFFA00!important; color:#161616!important; border-color:#161616!important;
-  box-shadow:4px 4px 0 -1px rgba(255,250,0,.28)!important;
+  background:var(--ef-accent)!important; color:#161616!important; border-color:#161616!important;
+  box-shadow:4px 4px 0 -1px rgba(var(--ef-accent-rgb),.28)!important;
 }
 html[data-dsh-endfield] button.wtg9ga_newSession *{color:#161616!important}
 
@@ -968,10 +968,10 @@ html[data-dsh-endfield] [role="tablist"] > [role="tab"][aria-selected="false"]{
   background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)!important;
 }
 html[data-dsh-endfield] [role="tablist"] > [role="tab"][aria-selected="false"]:hover{
-  background:rgba(255,250,0,.22)!important;
+  background:rgba(var(--ef-accent-rgb),.22)!important;
 }
 html[data-dsh-endfield] [role="tablist"] > [role="tab"][aria-selected="true"]:hover{
-  background:#FFFA00!important;
+  background:var(--ef-accent)!important;
 }
 
 `
@@ -1031,7 +1031,7 @@ html[data-dsh-endfield] [data-slot="conversation.header"] > header::after{
   z-index:-1!important;
 }
 html[data-dsh-endfield][data-ds-theme-source="dark"] [data-slot="conversation.header"] > header::after{
-  color:#FFFA00!important; opacity:.13!important;
+  color:var(--ef-accent)!important; opacity:.13!important;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] [data-slot="conversation.header"] > header::after{
   color:var(--dsw-alias-label-primary)!important; opacity:.095!important;
@@ -1044,7 +1044,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
     linear-gradient(124deg, transparent 0% 70%, color-mix(in srgb,var(--dsw-alias-brand-primary) 12%, transparent) 70% 100%)!important;
 }
 html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-hatch::after{
-  background:linear-gradient(to bottom,transparent,color-mix(in srgb,#FFFA00 62%,transparent),transparent)!important;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--ef-accent) 62%,transparent),transparent)!important;
 }
 
 /* 1.4.0: light tokens moved to EF140_CSS and applied to BOTH html and body.
@@ -1066,7 +1066,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-glow{
 /* corner-bracket reticle follows the pointer; fades after 1.8s idle (JS toggles data-ef-cursor) */
 html[data-dsh-endfield] .ef-hud .ef-glow::after{
   content:""; position:absolute; left:var(--ef-mx,50%); top:var(--ef-my,40%); width:26px; height:26px; margin:-13px 0 0 -13px;
-  --ef-reticle:#FFFA00;
+  --ef-reticle:var(--ef-accent);
   background:
     linear-gradient(var(--ef-reticle),var(--ef-reticle)) left top/8px 1px no-repeat,
     linear-gradient(var(--ef-reticle),var(--ef-reticle)) left top/1px 8px no-repeat,
@@ -1079,7 +1079,7 @@ html[data-dsh-endfield] .ef-hud .ef-glow::after{
     linear-gradient(var(--ef-reticle),var(--ef-reticle)) 50% 50%/2px 2px no-repeat;
   opacity:0; transition:opacity .2s linear; pointer-events:none;
 }
-html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-glow::after{--ef-reticle:#8D8200}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-glow::after{--ef-reticle:var(--ef-accent-deep)}
 html[data-dsh-endfield] .ef-hud[data-ef-cursor="live"] .ef-glow::after{opacity:.9}
 
 /* the giant tab numeral floats a few pixels against the pointer */
@@ -1091,9 +1091,9 @@ html[data-dsh-endfield] .ef-hud .ef-glow::before{
 /* click ping: a square scanner ring on pressable things */
 html[data-dsh-endfield] .ef-click-ping{
   position:fixed; z-index:2147482994; width:18px; height:18px; margin:-9px 0 0 -9px; box-sizing:border-box;
-  border:2px solid #FFFA00; pointer-events:none; animation:ef-click-ping .46s cubic-bezier(.16,1,.3,1) both;
+  border:2px solid var(--ef-accent); pointer-events:none; animation:ef-click-ping .46s cubic-bezier(.16,1,.3,1) both;
 }
-html[data-dsh-endfield][data-ds-theme-source="light"] .ef-click-ping{border-color:#8D8200}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-click-ping{border-color:var(--ef-accent-deep)}
 @keyframes ef-click-ping{
   from{opacity:.95; transform:rotate(45deg) scale(.3)}
   to{opacity:0; transform:rotate(45deg) scale(3.8)}
@@ -1159,6 +1159,76 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
 }
 `
 
+    /* ---------- 1.5.0: signal orange light, focus, one spotlight, hierarchy ---------- */
+    const EF150_CSS = `
+/* 1.5.0 — LIGHT: 01 Signal orange; 2px ink focus; soft dividers; only one pointer effect. */
+html[data-dsh-endfield]{
+  --ef-accent:#FFFA00;
+  --ef-accent-rgb:255,250,0;
+  --ef-accent-deep:#8D8200;
+  --ef-accent-hover:#EEE800;
+  --ef-accent-dim:#6E6A00;
+  --ef-focus:#FFFA00;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"],
+html[data-dsh-endfield][data-ds-theme-source="light"] body{
+  --ef-accent:#F26B1D;
+  --ef-accent-rgb:242,107,29;
+  --ef-accent-deep:#9A3600;
+  --ef-accent-hover:#FF8A3D;
+  --ef-accent-dim:#B35A2D;
+  --ef-focus:#100D09;
+  --dsw-alias-bg-base:#FFF8EF!important;
+  --dsw-alias-bg-layer-1:#FFFFFF!important;
+  --dsw-alias-bg-layer-2:#EFE4D4!important;
+  --dsw-alias-bg-layer-3:#E2D3BF!important;
+  --dsw-alias-bg-overlay:#FFFFFF!important;
+  --dsw-alias-border-l1:#9A8874!important;
+  --dsw-alias-border-l2:#6B5B49!important;
+  --dsw-alias-border-l3:#8F7E6A!important;
+  --dsw-alias-border-l4:#C0AC96!important;
+  --dsw-alias-border-selected:#100D09!important;
+  --dsw-alias-label-primary:#100D09!important;
+  --dsw-alias-label-secondary:#40362C!important;
+  --dsw-alias-label-tertiary:#554737!important;
+  --dsw-alias-label-caption:#635442!important;
+  --dsw-alias-label-dimmed:#93826F!important;
+  --dsw-alias-label-primary-bluish:#100D09!important;
+  --dsw-alias-link:#100D09!important;
+  --dsw-alias-state-error-primary:#9E1B12!important;
+  --dsw-alias-state-idle-primary:#5F5F55!important;
+  --dsw-alias-state-success-primary:#0E5E33!important;
+  --dsw-alias-state-warn-primary:#7A4C00!important;
+  --dsw-alias-state-business-primary:#9A3600!important;
+  --dsw-alias-label-deep-diving:#7A3D00!important;
+  --dsw-alias-label-deep-diving-shimmer:#B35A2D!important;
+  --dsw-alias-button-info-fill:#100D09!important;
+  --dsw-alias-button-info-hover:#000000!important;
+  --dsw-alias-button-contrast-fill:#100D09!important;
+  --dsw-specific-sidebar-fill:#F5EBDD!important;
+}
+
+/* 1.5.0 hierarchy: border-l1 was 3.9:1 everywhere and flattened layers.
+   This middle step keeps l1 just over 3:1; strong outlines/focus stay in l2 / ink. */
+html[data-dsh-endfield][data-ds-theme-source="light"] :where(input,textarea,select,[role="combobox"],[role="textbox"],[contenteditable="true"]){
+  border-color:var(--dsw-alias-border-l2)!important;
+}
+
+/* 1.5.0 — the ONE pointer effect: a spotlight using the deep orange, fading out after
+   1.8s idle. Reticle, click ring, send sweep and numeral parallax are retired in 1.5.0. */
+html[data-dsh-endfield] .ef-hud .ef-glow{
+  background:radial-gradient(380px circle at var(--ef-mx,50%) var(--ef-my,40%), color-mix(in srgb,var(--ef-accent) 7%,transparent), transparent 72%)!important;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-glow{
+  background:radial-gradient(380px circle at var(--ef-mx,50%) var(--ef-my,40%), color-mix(in srgb,var(--ef-accent-deep) 28%,transparent), transparent 72%)!important;
+  opacity:0; transition:opacity .22s linear;
+}
+html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud[data-ef-pointer="live"] .ef-glow{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  html[data-dsh-endfield] .ef-hud .ef-glow{transition:none}
+}
+`
+
     return {
       apply(ctx) {
         let tokens = null
@@ -1180,7 +1250,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
           if (styleEl) return
           styleEl = document.createElement('style')
           styleEl.setAttribute('data-dsh-endfield-theme', '')
-          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF130_CSS + '\n' + EF140_CSS
+          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS
           document.head.appendChild(styleEl)
         }
         let mo = null
@@ -1366,13 +1436,9 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
             if (!on || !hudEl) return
             hudEl.style.setProperty('--ef-mx', e.clientX + 'px')
             hudEl.style.setProperty('--ef-my', e.clientY + 'px')
-            const ew = window.innerWidth || 1
-            const eh = window.innerHeight || 1
-            hudEl.style.setProperty('--ef-nx', ((e.clientX / ew) * 2 - 1).toFixed(3))
-            hudEl.style.setProperty('--ef-ny', ((e.clientY / eh) * 2 - 1).toFixed(3))
-            if (hudEl.getAttribute('data-ef-cursor') !== 'live') hudEl.setAttribute('data-ef-cursor', 'live')
+            if (hudEl.getAttribute('data-ef-pointer') !== 'live') hudEl.setAttribute('data-ef-pointer', 'live')
             if (efCursorTimer) clearTimeout(efCursorTimer)
-            efCursorTimer = setTimeout(() => { if (hudEl) hudEl.removeAttribute('data-ef-cursor') }, 1800)
+            efCursorTimer = setTimeout(() => { if (hudEl) hudEl.removeAttribute('data-ef-pointer') }, 1800)
           } catch (err) {}
         }
         function startEfPointerGlow() {
@@ -1404,61 +1470,6 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
           efTabNoWatch = new MutationObserver(updateEfTabNo)
           efTabNoWatch.observe(document.body, { attributes: true, attributeFilter: ['aria-selected'], childList: true, subtree: true })
         }
-        /* 1.3.0: click pings + send pulse */
-        let efFxBound = false
-        function efFxAllowed() {
-          try { return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) } catch (err) { return true }
-        }
-        function efSendSweep() {
-          try {
-            document.querySelectorAll('.ef-send-sweep').forEach((n) => n.remove())
-            const el = document.createElement('i')
-            el.className = 'ef-send-sweep'
-            el.setAttribute('aria-hidden', 'true')
-            document.body.appendChild(el)
-            setTimeout(() => { try { el.remove() } catch (err) {} }, 620)
-          } catch (err) {}
-        }
-        function efOnClickFx(e) {
-          try {
-            if (!on || !efFxAllowed()) return
-            const t = e.target
-            if (!t || !t.closest) return
-            const hit = t.closest('button,[role="tab"],[role="button"],a,[role="menuitem"],[role="treeitem"],[role="option"]')
-            if (!hit) return
-            const r = hit.getBoundingClientRect()
-            const el = document.createElement('i')
-            el.className = 'ef-click-ping'
-            el.setAttribute('aria-hidden', 'true')
-            el.style.left = (e.clientX || (r.left + r.width / 2)) + 'px'
-            el.style.top = (e.clientY || (r.top + r.height / 2)) + 'px'
-            document.body.appendChild(el)
-            setTimeout(() => { try { el.remove() } catch (err) {} }, 520)
-            if (t.closest('[data-slot="conversation.composer.bar"] [class*="_primary"]')) efSendSweep()
-          } catch (err) {}
-        }
-        function efOnKeydownFx(e) {
-          try {
-            if (!on || !efFxAllowed()) return
-            if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return
-            const t = e.target
-            if (t && t.closest && t.closest('[data-slot="conversation.composer.bar"]')) efSendSweep()
-          } catch (err) {}
-        }
-        function startEfFx() {
-          if (efFxBound) return
-          efFxBound = true
-          document.addEventListener('click', efOnClickFx, true)
-          document.addEventListener('keydown', efOnKeydownFx, true)
-        }
-        function stopEfFx() {
-          if (efFxBound) {
-            efFxBound = false
-            document.removeEventListener('click', efOnClickFx, true)
-            document.removeEventListener('keydown', efOnKeydownFx, true)
-          }
-          document.querySelectorAll('.ef-click-ping,.ef-send-sweep').forEach((n) => n.remove())
-        }
         let bootWiped = false
         function paint() {
           document.documentElement.setAttribute('data-dsh-endfield', '1')
@@ -1469,7 +1480,6 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
           try { startFlowWatch() } catch (err) {}
           try { startEfClock(); startEfPointerGlow() } catch (err) {}
           try { startEfTabNoWatch() } catch (err) {}
-          try { startEfFx() } catch (err) {}
           if (!bootWiped) { bootWiped = true; setTimeout(playThemeWipe, 300) }
           scheduleRestyle()
           /* 0.21.1: tab numbering disabled — the injected badge forced tabs to wrap
@@ -1488,8 +1498,8 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.4.0'
-          console.info('[endfield-theme] v1.4.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.5.0'
+          console.info('[endfield-theme] v1.5.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -1509,7 +1519,6 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
           if (efPointerBound) { efPointerBound = false; document.removeEventListener('pointermove', efOnPointerMove) }
           if (efTabNoWatch) { try { efTabNoWatch.disconnect() } catch (err) {} efTabNoWatch = null }
           if (efCursorTimer) { clearTimeout(efCursorTimer); efCursorTimer = 0 }
-          stopEfFx()
           document.documentElement.style.removeProperty('--ef-scroll')
           console.info('[endfield-theme] off')
         }
@@ -1567,10 +1576,10 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
             const b = panel.querySelector('[data-ef]')
             const bLabel = b.querySelector('.ef-label')
             if (bLabel) bLabel.textContent = on ? '已开启' : '已关闭'
-            b.style.setProperty('--ef-chip-bg', on ? '#FFFA00' : 'var(--dsw-alias-bg-layer-2,#EDEDE9)')
+            b.style.setProperty('--ef-chip-bg', on ? 'var(--ef-accent)' : 'var(--dsw-alias-bg-layer-2,#EDEDE9)')
               b.style.color = on ? '#161616' : 'var(--dsw-alias-label-primary,#161616)'
             b.style.color = on ? '#161616' : 'inherit'
-            btn.style.background = on ? '#FFFA00' : 'transparent'
+            btn.style.background = on ? 'var(--ef-accent)' : 'transparent'
             btn.style.color = on ? '#161616' : 'inherit'
             btn.style.borderColor = on ? '#161616' : 'currentColor'
             btn.style.opacity = on ? '1' : '.85'
@@ -1579,7 +1588,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
             for (const m of ['light', 'dark']) {
               const el = panel.querySelector('[data-ef="' + m + '"]')
               const active = m === mode
-              el.style.setProperty('--ef-chip-bg', active ? '#FFFA00' : 'var(--dsw-alias-bg-layer-2,#EDEDE9)')
+              el.style.setProperty('--ef-chip-bg', active ? 'var(--ef-accent)' : 'var(--dsw-alias-bg-layer-2,#EDEDE9)')
               el.style.color = active ? '#161616' : 'var(--dsw-alias-label-primary,#161616)'
               el.style.borderColor = active ? '#161616' : 'currentColor'
             }
@@ -1635,7 +1644,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
                 minWidth: '64px', padding: '6px 10px', cursor: 'pointer',
                 font: '600 12px/1 var(--dsw-font-family, inherit)', letterSpacing: '.08em',
                 color: active ? '#161616' : 'inherit',
-                background: active ? '#FFFA00' : 'transparent',
+                background: active ? 'var(--ef-accent)' : 'transparent',
                 border: '1px solid ' + (active ? '#161616' : 'currentColor'),
                 borderRadius: 0, marginLeft: '6px'
               }
@@ -1685,7 +1694,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.4.0)')
+    console.info('[endfield-theme] module registered (v1.5.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
