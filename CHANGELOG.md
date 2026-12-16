@@ -1,5 +1,21 @@
 # endfield-theme 变更记录
 
+## 1.7.0 — 2026-12-16（COLD FORGE 冷锻：冷钢蓝 60 / 石墨 30 / 信号橙 10 · Archivo 工业字）
+
+- **先定主基调**：冷钢蓝 `#E8EFF1`（hue 193）做 60% 主色纸面；石墨 `#0C171D` / 墨 `#0A151A`（hue 201）做
+  30% 辅助色——浅色主题的左命令栏整块石墨黑（`[class*="sidebarCol"]` token 覆盖），正文/线条统一冷墨。
+  信号橙 `#F26B1D`（hue 22）是 10% 内的唯一强调色，与主色近互补（171°）；只做填充，`#9A3600` 为 deep。
+- **去掉 1.6 的衬线展示字体**：撤掉 Instrument Serif / Inter Tight / JetBrains Mono 的全部 @font-face；
+  改用 **Archivo**（可变 wght 100–900、wdth 62–125）唯一 Latin 字族，页眉 `HARNESS` 80px/800/wdth112，
+  巨型 `01`、wipe、`00` 用压缩宽度；h1–h3/crumb 用 700–800 重墨。中文仍回退 Noto Sans SC / Microsoft YaHei UI。
+- **修 1.6 留下的 `--ef-latin` 尾覆盖**（EF63 还写着 EF Saira，导致 label 落到 Bahnschrift）；全部统一 Archivo。
+- 背景大斜切/右上亮面改成钢色 monochrome sheen，不再铺橙 wash（橙只留小面积）；sidebar hatch 换浅钢细线。
+- 修 1.7 初次 reload 暴露的 sidebar badge 低对比：把 `--dsw-alias-label-primary-inverted` 在石墨 sidebar
+  内设为 `#0C171D`，顶部 `HARNESS` 徽标变深字浅底，可读。
+- 对比度：墨/纸 15.9:1、on-accent 6.08:1、deep/纸 6.22:1、border-l1 3.25:1、border-l2 6.63:1；
+  sidebar 主字 15.71:1。详见 `docs/PALETTE.md` + `docs/CONTRAST.md`；QA 见 `docs/QA-1.7.0.md`。
+- 版本 1.7.0；回退点 `history/1.6.0.js`。深色本轮未改，仍是暖黑/黄。
+
 ## 1.6.0 — 2026-12-16（HARNESS EDITORIAL：新字标 / 新字体 / 顶栏同纸 / 点击脉冲回归）
 
 - **去终末地可见字标**：页眉大字、竖排 rail、theme wipe、左上 HUD 标签、浮动面板标题、设置行里的 `ENDFIELD` 全部改为 `HARNESS` / `HARNESS EDITORIAL`；locale title、description、package description 与 icon 同步为 Harness Editorial（原 Endfield 包 id / data 属性保留作兼容）。
