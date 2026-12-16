@@ -1,5 +1,14 @@
 # endfield-theme 变更记录
 
+## 1.10.0 — 2026-12-17（性能优化 + 恢复 01 数字视差）
+
+- **重做指针灯光路径**：新增 `.ef-light` 760×760 固定画板，`transform:translate3d(calc(var(--ef-mx) - 380px), calc(var(--ef-my) - 380px),0)` 由 pointer 变量驱动；只合成该层，不再全屏 radial-gradient 重绘。`.ef-glow` 只剩 `01` 排版层，`background:none!important`；同时把 1.5 遗留的 light `opacity:0` 从 `.ef-glow` 拆走，light idle 也会显示 01。
+- **恢复 1.3 的 01 视差**：`efApplyPointer` 重新写 `--ef-nx/--ef-ny`；`html[...] .ef-hud[data-ef-pointer="live"] .ef-glow::before{transform:translate3d(nx*12px,ny*9px,0)}`，`transition:.28s cubic-bezier(.16,1,.3,1)`；停 1.8s 后 attr 移除回中，reduced-motion 无 transform。
+- **去掉 root-level 热变量**：`--ef-gx/--ef-gy` 由 root 改到 `[data-slot="conversation.header"] > header`；`--ef-scroll` 改到 header；HUD 的 `--ef-mx/--ef-my/--ef-nx/--ef-ny` 只至 8 个 HUD 子节点。之前 22,271 节点页面每 mousemove / scroll 都改 root var，会全树 style invalidation。
+- **合帧 / 缓存**：pointermove 与 scroll 用 rAF 合并；`efTabNoWatch` 改为 rAF 调度，不再每条 mutation 全页 query hero（hero stamp 移至初始 paint + `flowWatch` 新增 `.WOwLGG_titleGroup` 节点时）；`scheduleRestyle` 只补丢失的 style，不再每次删插 3 遍；scope 180→240ms、缓存 label、只写变化的 points/attr。
+- 验证：v=1.10.0，hudptr=live → nx=-0.063 ny=-0.062，01transform=matrix(... -0.756,-0.558) → 1.8s 后 hudptr=null、01op=1、transform=none、lightop=0；合成层 light transform 420,120 at client 800,500。90 帧 pointer 采样 avg 7.2ms / max 42.4ms（DevTools attached）。
+- 版本 1.10.0；回退 `history/1.9.0.js`；QA `docs/QA-1.10.0.md`。
+
 ## 1.9.0 — 2026-12-17（细节修：扫描随主题 / pin 让位；动效接续：tok/s scope / cursor proximity）
 
 - **EF 面板与 tab 的扫描线不再是旧黄色**：8 处浅色 `rgba(201,180,0,…)` 全改为 `rgba(var(--ef-accent-rgb),…)`；
