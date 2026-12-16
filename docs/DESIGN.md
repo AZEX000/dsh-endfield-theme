@@ -23,13 +23,13 @@
 
 | 语义 | 浅色 | 深色 |
 |---|---|---|
-| 纸底 `--dsw-alias-bg-base` | `#F4F4F2` | `#191919` |
-| 面板 `--dsw-alias-bg-layer-1/2` | `#EDEDE9` / `#E4E4E0` | `#1F1F1F` / `#262626` |
-| 浮层 `--dsw-alias-bg-overlay` | `#F8F8F6` | `#2F2F2F` |
-| 边线 `--dsw-alias-border-l1/l2` | `#D4D4CE` / `#C4C4BE` | `#4A4A48` / `#5D5D5A` |
+| 纸底 `--dsw-alias-bg-base` | `#FBFBF7` | `#141413` |
+| 面板 `--dsw-alias-bg-layer-1/2` | `#FFFFFF` / `#E3E3DA` | `#1B1B19` / `#232320` |
+| 浮层 `--dsw-alias-bg-overlay` | `#FFFFFF` | `#101010` |
+| 边线 `--dsw-alias-border-l1/l2` | `#7F7F74` / `#6F6F64` | `#3A3A34` / `#4C4C44` |
 | 信号色 `--dsw-alias-brand-primary` | `#FFFA00` | `#FFFA00` |
-| 正文 / 次要 | `#161616` / `#6B6B66` | `#ECECEA` / `#A3A39D` |
-| 状态 | error `#D93F3F`、success `#1E7A4C`、warn `#B5822A`、idle `#8A8A84` | `#FF6A5C` / `#7AC9A0` / `#E8B24A` / `#8C8C86` |
+| 正文 / 次要 | `#080807` / `#33332D` | `#ECECE6` / `#9C9C92` |
+| 状态 | error `#9E1B12`、success `#0E5E33`、warn `#7A4C00`、idle `#5F5F55`、business `#665E00` | `#FF6A5C` / `#7AC9A0` / `#E8B24A` / `#77776F` / `#FFFA00` |
 
 字体：`"Bahnschrift", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif`；数字统一 `tabular-nums`（时间戳、表格）。
 > 待办：拉丁宽体应换自托管 Saira（`~/.dsh/skills/endfield-ui/assets/Saira.ttf`，`font-stretch:125%`），目前仍依赖系统 Bahnschrift。
@@ -120,7 +120,7 @@
 
 ## 9. 回退
 
-每版整文件落在 `history/<version>.js`。回退＝把目标版本覆盖回 `client.js`（`package.json` 版本号同步改），重启 App。当前回退点：`history/0.55.0.js`。
+每版整文件落在 `history/<version>.js`。回退＝把目标版本覆盖回 `client.js`（`package.json` 版本号同步改），重启 App。当前回退点：`history/1.3.0.js`。
 
 ## 10. 已知未做
 
