@@ -1,6 +1,12 @@
-# Harness Editorial · Cold Forge（冷锻）· 1.7.0
+# Harness Editorial · Cold Forge（冷锻）· 1.8.0
 
 一个 DSH Web UI 主题 bundle：冷钢蓝工作纸面、石墨命令栏、单一信号橙、Archivo 工业宽体、机械短动效。
+
+## 1.8.0 新动效：字里开窗 + block wipe
+
+- **字里开窗**：新会话英雄标题的入口动画。JS 把实时标题写到 `data-ef-title`，标题 `::after` 复制同字，由 `clip-path` 切出一条 signal-orange 横缝（字为 on-accent 墨色）。1.04s（延迟 .5s）开合；只有 `.WOwLGG_titleGroup` 存在时触发，对话正文没有这个类。
+- **block wipe**：`// NEW SESSION / HARNESS EDITORIAL` 眉标由一块橙底从左扫入、再收走（.62s）。
+- `prefers-reduced-motion: reduce` 下两者隐藏，标题与文案完整静止显示。
 
 ## 1.7.0 主色与 60-30-10
 
@@ -28,10 +34,10 @@
 
 ## 安装
 
-解压 `dsh-endfield-theme-1.7.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
+解压 `dsh-endfield-theme-1.8.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
 
 ## 限制
 
 - 依赖 DSH 0.3.0-rc.2 的 DOM 选择器；DSH 大版本升级后可能需要适配。
 - bundle 名 `@local/dsh-endfield-theme` 是兼容保留的本地 id；`private: true`。公开发布前需改名、去 private、补 repository。
-- 本轮把浅色主调换成了冷钢蓝；深色主题仍是 1.5 的暖黑/黄盘，未一并换色。
+- 1.8.0 起深色也换成同套冷钢蓝/石墨/信号橙；深色画布现在是 `#0C171D` + `#13252D` layer，不再是暖黑/黄。
