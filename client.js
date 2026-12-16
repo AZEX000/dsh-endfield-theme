@@ -124,7 +124,7 @@ html[data-dsh-endfield] .hfx-canvas,
 html[data-dsh-endfield] .hfx-noise{display:none!important;opacity:0!important;}
 html[data-dsh-endfield] body{background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px)!important;background-size:22px 22px!important;background-attachment:fixed!important;font-family:var(--dsw-font-family)!important;}
 html[data-dsh-endfield] body[data-ds-dark-theme]{background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px)!important;}
-html[data-dsh-endfield] a{text-decoration-line:underline!important;text-decoration-color:#FFC400!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;}
+html[data-dsh-endfield] a{text-decoration-line:underline!important;text-decoration-color:var(--ef-accent-deep)!important;text-decoration-thickness:1.5px!important;text-underline-offset:2px!important;}
 html[data-dsh-endfield] ::selection{background:var(--ef-accent)!important;color:#161616!important;}
 html[data-dsh-endfield] :focus-visible{outline:2px solid var(--ef-focus)!important;outline-offset:2px!important;}
 html[data-dsh-endfield] .ef-dead-composer{border-radius:0!important;box-shadow:none!important;border:1px solid var(--dsw-alias-border-l1)!important;}
@@ -1373,6 +1373,168 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
     linear-gradient(124deg, transparent 0% 70%, var(--dsw-alias-bg-layer-2) 70% 100%)!important;
 }
 `
+    /* ---------- 1.8.0: COLD FORGE NIGHT + HERO WORD SLIT ---------- */
+    const EF180_CSS = `
+/* 1.8.0 QA: the composer + button has a fixed pale app fill (rgb(245,246,247)); in dark use a dark layer fill
+   so its light currentColor icon stays readable. The 新版本 badge also inherited app-blue; use signal orange. */
+html[data-dsh-endfield][data-ds-theme-source="dark"] [data-slot="conversation.composer.bar"] button[class*="_add"]{
+  background:var(--dsw-alias-bg-layer-2)!important;
+  color:var(--dsw-alias-label-primary)!important;
+}
+html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="VUhOWa_indicator"]{
+  color:var(--ef-accent-hover)!important;
+  background:rgba(var(--ef-accent-rgb),.11)!important;
+}
+
+/* 1.8 QA: the task bar above the composer has an app-owned rgba(252,253,254,.7) fill. In dark it
+   became pale text on a pale bar; use the dark layer-1 fill (same surface token as cards). */
+html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="DXuOLW_root"]{
+  background:var(--dsw-alias-bg-layer-1)!important;
+  color:var(--dsw-alias-label-primary)!important;
+}
+
+/* 1.8.0 — DARK COLD FORGE
+   Same cold-steel hue family as light: 60% #0C171D graphite field / 30% steel-grey text & structure /
+   <=10% signal orange. Values are lifted where dark text needs luminance, never a warm second palette. */
+html[data-dsh-endfield]{
+  --ef-accent:#FF7A2D;
+  --ef-accent-rgb:255,122,45;
+  --ef-accent-deep:#FFB078;
+  --ef-accent-hover:#FF9A5C;
+  --ef-accent-dim:#B35A2D;
+  --ef-focus:#E7F0F3;
+}
+html[data-dsh-endfield][data-ds-theme-source="dark"],
+html[data-dsh-endfield][data-ds-theme-source="dark"] body{
+  --dsw-alias-bg-base:#0C171D!important;
+  --dsw-alias-bg-layer-1:#13252D!important;
+  --dsw-alias-bg-layer-2:#1A323C!important;
+  --dsw-alias-bg-layer-3:#223D49!important;
+  --dsw-alias-bg-overlay:#102229!important;
+  --dsw-alias-border-l1:#29414C!important;
+  --dsw-alias-border-l2:#4E7587!important;
+  --dsw-alias-border-l3:#608596!important;
+  --dsw-alias-border-l4:#36515D!important;
+  --dsw-alias-border-selected:#FF7A2D!important;
+  --dsw-alias-label-primary:#E7F0F3!important;
+  --dsw-alias-label-secondary:#A6BAC2!important;
+  --dsw-alias-label-tertiary:#8299A2!important;
+  --dsw-alias-label-caption:#78919C!important;
+  --dsw-alias-label-dimmed:#4C626D!important;
+  --dsw-alias-label-primary-bluish:#E7F0F3!important;
+  --dsw-alias-label-primary-inverted:#0A151A!important;
+  --dsw-alias-link:#FF9A5C!important;
+  --dsw-alias-state-error-primary:#FF7764!important;
+  --dsw-alias-state-idle-primary:#8B9DA5!important;
+  --dsw-alias-state-success-primary:#7AD3A4!important;
+  --dsw-alias-state-warn-primary:#F1BF5C!important;
+  --dsw-alias-state-business-primary:#FFB37F!important;
+  --dsw-alias-label-deep-diving:#FFB37F!important;
+  --dsw-alias-label-deep-diving-shimmer:#FFBA8A!important;
+  --dsw-alias-button-info-fill:#FF7A2D!important;
+  --dsw-alias-button-info-hover:#FF9A5C!important;
+  --dsw-alias-button-contrast-fill:#E7F0F3!important;
+  --dsw-alias-button-primary-dimmed:#9A5A32!important;
+  --dsw-alias-interactive-bg-hover:rgba(255,122,45,.12)!important;
+  --dsw-specific-sidebar-fill:#0C171D!important;
+  --dsw-specific-input-major:#13252D!important;
+}
+
+/* short graphite command rail on the dark stage — same structure as the light version */
+html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="sidebarCol"]{
+  --dsw-alias-label-primary:#E7F0F3;
+  --dsw-alias-label-secondary:#A6BAC2;
+  --dsw-alias-label-tertiary:#8299A2;
+  --dsw-alias-label-caption:#78919C;
+  --dsw-alias-label-dimmed:#4C626D;
+  --dsw-alias-border-l1:#29414C;
+  --dsw-alias-border-l2:#4E7587;
+  --dsw-alias-border-l3:#608596;
+  --dsw-alias-border-l4:#36515D;
+  --dsw-alias-bg-base:#09141A;
+  --dsw-alias-bg-layer-1:#10212A;
+  --dsw-alias-bg-layer-2:#17303A;
+  --dsw-alias-bg-layer-3:#203C47;
+  --dsw-alias-bg-overlay:#0D1E25;
+  --dsw-alias-hovercard-bg:#0D1E25;
+  --dsw-alias-button-contrast-fill:#E7F0F3;
+  --dsw-alias-button-primary-hover:var(--ef-accent-hover);
+  --dsw-alias-button-primary-dimmed:#9A5A32;
+  --dsw-alias-label-primary-inverted:#09141A;
+  --dsw-specific-input-major:#10212A;
+  --dsw-specific-sidebar-fill:#09141A;
+  background:#09141A!important;
+  color:#E7F0F3!important;
+  border-right:1px solid #29414C!important;
+}
+
+/* dark masthead joins the dark steel base (was warm #111110) */
+html[data-dsh-endfield][data-ds-theme-source="dark"] [data-slot="conversation.header"] > header{
+  --dsw-alias-label-primary:#E7F0F3;
+  --dsw-alias-label-secondary:#A6BAC2;
+  --dsw-alias-label-tertiary:#8299A2;
+  --dsw-alias-label-caption:#78919C;
+  --dsw-alias-border-l1:#29414C;
+  --dsw-alias-border-l2:#4E7587;
+  --dsw-alias-bg-layer-2:#1A323C;
+  --dsw-alias-interactive-bg-hover:rgba(var(--ef-accent-rgb),.14);
+  background:var(--dsw-alias-bg-base)!important;
+  color:#E7F0F3!important;
+}
+html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hud .ef-rail{color:#E7F0F3!important;opacity:.085!important}
+html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-tick{--ef-tick:#5C7884}
+html[data-dsh-endfield][data-ds-theme-source="dark"] .ef-hatch{--ef-hatch:rgba(231,240,243,.055)}
+
+/* the dark field also uses a steel sheen instead of a warm accent wash */
+html[data-dsh-endfield][data-ds-theme-source="dark"] [class*="an3WzG_body"]{
+  background-image:
+    radial-gradient(680px 480px at 100% 0%, rgba(167,197,209,.13) 0%, transparent 68%),
+    linear-gradient(124deg, transparent 0% 70%, var(--dsw-alias-bg-layer-1) 70% 100%)!important;
+}
+
+/* 1.8.0 — THE WORD SLIT (landing.love Studio Marcar principle, our own content).
+   Hover? No: once when a new-session hero mounts, and never on conversation text.
+   JS stamps data-ef-title from the live headline; the duplicate text becomes a signal-orange band. */
+html[data-dsh-endfield] [class*="WOwLGG_titleGroup"] > span:first-child{position:relative;isolation:isolate}
+html[data-dsh-endfield] [class*="WOwLGG_titleGroup"] > span:first-child::after{
+  content:attr(data-ef-title);
+  position:absolute; inset:0; z-index:2; display:block; box-sizing:border-box;
+  font:inherit; letter-spacing:inherit; line-height:inherit; text-align:left; white-space:nowrap;
+  color:#0A151A; -webkit-text-fill-color:#0A151A; background:var(--ef-accent);
+  opacity:0; clip-path:inset(50% 0 50% 0); pointer-events:none;
+}
+html[data-dsh-endfield][data-ef-slit="1"] [class*="WOwLGG_titleGroup"] > span:first-child::after{
+  animation:ef-word-slit 1.04s cubic-bezier(.16,1,.3,1) .5s both;
+}
+@keyframes ef-word-slit{
+  0%{opacity:0;clip-path:inset(50% 0 50% 0)}
+  10%{opacity:1;clip-path:inset(48% 0 48% 0)}
+  30%{opacity:1;clip-path:inset(38% 0 38% 0)}
+  52%{opacity:1;clip-path:inset(31% 0 31% 0)}
+  72%{opacity:1;clip-path:inset(31% 0 31% 0)}
+  100%{opacity:0;clip-path:inset(50% 0 50% 0)}
+}
+
+/* 1.8.0 micro — block wipe on the tiny new-session eyebrow only.
+   The orange block passes under the letters, then the line returns to its quiet steel ink. */
+html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{
+  background-image:linear-gradient(90deg,var(--ef-accent) 0 100%);
+  background-repeat:no-repeat; background-size:0% 100%;
+  animation:ef-block-wipe .62s cubic-bezier(.7,0,.2,1) .2s both;
+}
+@keyframes ef-block-wipe{
+  0%{background-size:0% 100%;background-position:left center;color:transparent}
+  38%{background-size:100% 100%;background-position:left center;color:#0A151A}
+  58%{background-size:100% 100%;background-position:right center;color:#0A151A}
+  100%{background-size:0% 100%;background-position:right center;color:var(--dsw-alias-label-tertiary)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-dsh-endfield] [class*="WOwLGG_titleGroup"] > span:first-child::after{display:none!important;animation:none!important}
+  html[data-dsh-endfield] [class*="WOwLGG_headline"]::before{animation:none!important;background-image:none!important;color:var(--dsw-alias-label-tertiary)!important}
+}
+`
+
     return {
       apply(ctx) {
         let tokens = null
@@ -1394,7 +1556,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
           if (styleEl) return
           styleEl = document.createElement('style')
           styleEl.setAttribute('data-dsh-endfield-theme', '')
-          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS
+          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF140_CSS + '\n' + EF150_CSS + '\n' + EF160_CSS + '\n' + EF170_CSS + '\n' + EF180_CSS
           document.head.appendChild(styleEl)
         }
         let mo = null
@@ -1421,6 +1583,8 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
         }
         function undecorateTabs() {
           document.querySelectorAll('.ef-tab-no').forEach((n) => n.remove())
+          document.querySelectorAll('[data-ef-title]').forEach((n) => n.removeAttribute('data-ef-title'))
+          document.documentElement.removeAttribute('data-ef-slit')
         }
         let debounce = null
         function watchTabs() {
@@ -1619,9 +1783,23 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
           if (efPingBound) { efPingBound = false; document.removeEventListener('click', efOnClickPing, true) }
           document.querySelectorAll('.ef-click-ping').forEach((n) => n.remove())
         }
+        /* 1.8.0: the word slit needs the live hero text (no hard-coded headline copy) */
+        function stampHeroWordmark() {
+          try {
+            const hero = document.querySelector('[class*="WOwLGG_titleGroup"]')
+            if (!hero) return
+            const first = hero.querySelector(':scope > span:first-child')
+            if (first) {
+              const title = (first.textContent || '').trim()
+              if (title && first.getAttribute('data-ef-title') !== title) first.setAttribute('data-ef-title', title)
+            }
+            if (document.documentElement.getAttribute('data-ef-slit') !== '1') document.documentElement.setAttribute('data-ef-slit', '1')
+          } catch (err) {}
+        }
         /* 1.1.0: big gutter numeral reflects the active view tab index (real data) */
         let efTabNoWatch = null
         function updateEfTabNo() {
+          stampHeroWordmark()
           try {
             if (!hudEl) return
             const glow = hudEl.querySelector('.ef-glow')
@@ -1672,8 +1850,8 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.7.0'
-          console.info('[endfield-theme] v1.7.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.8.0'
+          console.info('[endfield-theme] v1.8.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -1869,7 +2047,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] [class*="an3WzG_body"]{
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.7.0)')
+    console.info('[endfield-theme] module registered (v1.8.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
