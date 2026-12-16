@@ -1,5 +1,17 @@
 # endfield-theme 变更记录
 
+## 1.6.0 — 2026-12-16（HARNESS EDITORIAL：新字标 / 新字体 / 顶栏同纸 / 点击脉冲回归）
+
+- **去终末地可见字标**：页眉大字、竖排 rail、theme wipe、左上 HUD 标签、浮动面板标题、设置行里的 `ENDFIELD` 全部改为 `HARNESS` / `HARNESS EDITORIAL`；locale title、description、package description 与 icon 同步为 Harness Editorial（原 Endfield 包 id / data 属性保留作兼容）。
+- **字体系统换成编辑式三件套（Latin 子集内嵌 + OFL）**：
+  - Display：`Harness Serif` = Instrument Serif (normal + italic) → 页眉字标（86px/400）、巨型 `01`、theme wipe、new-session `00`、h1–h3、crumb；
+  - UI：`Harness Sans` = Inter Tight variable → `--ef-latin` 与 `--dsw-font-family`，中文回退 Noto Sans SC；
+  - Mono：`Harness Mono` = JetBrains Mono → `.ef-hud::after` 顶栏铭文。
+  移除不再使用的 Saira @font-face（fonts/ 里仍留原文件）；加入 3 个 OFL 文本。
+- **顶栏背景与纸面统一**：light `[data-slot="conversation.header"] > header` 的背景从 layer-1 白改成 bg-base `#FFF8EF`；实测 computed header=rgb(255,248,239)。不再出现明显的白色横带。
+- **点击脉冲回归**：`.ef-click-ping` 重新加入并可点；仅 click 可交互元素时出现，small square ring 18px × 2px、accent-deep（light `#9A3600`、dark `#FFFA00`）、0.46s 放大淡出、520ms 清；body 点击不触发；prefers-reduced-motion disable。pointer spotlight 保留，准星 / 编号视差 / send sweep 仍保持收掉。
+- 版本 1.6.0；回退点 `history/1.5.0.js`。
+
 ## 1.5.0 — 2026-12-16（01 工业橙 · 焦点环 · 单一光斑 · 层级回调）
 
 承 1.4.0 的四套浅色候选，**选 01 工业橙**，并做上一轮列出的 2–4：
