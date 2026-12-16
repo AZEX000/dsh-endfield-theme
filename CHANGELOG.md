@@ -1,5 +1,19 @@
 # endfield-theme 变更记录
 
+## 1.9.0 — 2026-12-17（细节修：扫描随主题 / pin 让位；动效接续：tok/s scope / cursor proximity）
+
+- **EF 面板与 tab 的扫描线不再是旧黄色**：8 处浅色 `rgba(201,180,0,…)` 全改为 `rgba(var(--ef-accent-rgb),…)`；
+  light → 242,107,29 / dark → 255,122,45。伴随 `--ef-accent-rgb` 在深色已是亮橙，切换主题即换。
+- **插件市场 hover 的 pin 与编号重叠**：`panelEntry::after` hover 时 `right:2px → 34px`，数字保留在 pin 左侧；
+  实测 pin hover 采样 right:34px、opacity:1，row bg size 100%。
+- **#4 neundex tok/s 示波器**：在真实 `.hNGZaa_pill` 后追加 32×12 SVG polyline；读取画面里 `274 tok/s`，
+  `V4vHZW_running` 为真才给 amplitude，否则归零。24 samples / 180ms；reduced-motion 隐藏。
+- **#6 21st.dev cursor proximity**：仅用于页眉 `HARNESS` 水印（background-clip:text + radial 位于 --ef-gx/--ef-gy），
+  pointer live 时显 1.8s、停止即回原水印；不碰正文。`efOnPointerMove` 在根上设置 --ef-gx/--ef-gy 和 data-ef-pointer。
+- 其余待选：#2 Pheratech 节点图需要真实编队数据，#3 径向语音 HUD 会与现有 voice plugin 的横波叠，暂不做。
+- 版本 1.9.0；回退点 `history/1.8.0.js`。QA `docs/QA-1.9.0.md`，截图 `theme_v190_cursor_proximity.webp` /
+  `theme_v190_scope.webp`。打包/同步 GitHub main。
+
 ## 1.8.0 — 2026-12-17（COLD FORGE NIGHT · 字里开窗 · 微擦除）
 
 - **深色主题换到 Cold Forge 色系**：60% 石墨深钢 `#0C171D`（layer1 `#13252D`、layer2 `#1A323C`）+ 30% 钢灰文字/线
