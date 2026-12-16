@@ -3,7 +3,14 @@
 > 面向维护者。用户视角的用法见 `README.md`；逐版差异见 `CHANGELOG.md`。
 > 设计语汇来自桌面「图书馆」里的 `arknights-ui-design` 规范，本文件只记录**落到代码上的取舍**。
 
-## 0. 当前 1.7.0 — Cold Forge（2026-12-16）
+## 0. 当前 1.8.0 — Cold Forge Night + 字里开窗（2026-12-17）
+
+- **1.8.0 深色**：换成同套冷钢蓝/石墨/橙的 dark 值（底色 `#0C171D`、layer1 `#13252D`、字 `#E7F0F3`、accent `#FF7A2D`），不再用 1.5 暖黑黄。浅色 1.7 配色原样保留。
+- **字里开窗**：仅新会话英雄标题；JS 从 DOM 实时文字写 `data-ef-title`，标题 `::after` 复制同字并以 signal-orange 横缝开合（`ef-word-slit`，1.04s，延迟 .5s；reduced-motion 隐藏）。用 `html[data-ef-slit=1]` 门控；对话正文无 `.WOwLGG_titleGroup`，不受影响。
+- **block wipe**：新会话小眉标一次橙色块擦入 .62s。
+- **深色 QA 修**：composer 的 + 按钮（`GRgSLq_add` 的底色是 App 固定浅色 `rgb(245,246,247)`，现已 dark 覆盖为 layer-2）、todo 条 `DXuOLW_root` 的 App 固定 rgba(252,253,254,.7) 浅底（dark 用 layer-1）、以及蓝色新版徽标。
+
+## 0.1 上一版 1.7.0 — Cold Forge 亮色（2026-12-16）
 
 > 第 0 节是当前版本的权威摘要；第 1 节起为早期 0.x–1.6 的演变记录，其中旧的色值/字体/措辞可能已过时。
 
