@@ -1,5 +1,26 @@
 # endfield-theme 变更记录
 
+## 1.4.0 — 2026-12-16（HIGH-CONTRAST LIGHT：把浅色灰阶拉开）
+
+依据 WCAG 2.2 对比度要求：正文 4.5:1、大字 3:1（1.4.3），非文字 UI 边界 3:1（1.4.11）。
+官方终末地配色本来就是「近白纸 + 近黑墨 + 信号黄」；这一版不改色相，只把灰阶拉宽。
+
+- **修掉 1.2.0 的作用域 bug**：TOKEN_CSS 的 LIGHT 同时写在 `html` 和 `body`，1.2.0 的“浅色加深”只写 `html`，
+  `body` 自己的旧值把它盖掉（实测 body secondary 仍是 #565650，不是 #4C4C46）。1.4.0 的 `EF140_CSS` 同时命中
+  `html[data-dsh-endfield][data-ds-theme-source="light"]` 和它下面的 `body`；删掉 1.2.0 那段 html-only override。
+- **纸 / 面板**：bg-base `#F4F4F2 → #FBFBF7`；layer-2 `#EDEDE9 → #E3E3DA`；layer-3 `#E7E7E1 → #D6D6CB`；
+  sidebar `#EDEDE7 → #E8E8DF`。白纸更白，面板之间分得开。
+- **墨**：primary `#161616 → #080807`（对纸 16.43→19.31:1）；secondary `#565650 → #33332D`（6.71→12.25）；
+  tertiary `#6C6C64 → #494941`（4.81→8.75）；caption `#707068 → #56564D`（4.53→7.14，之前刚够 AA）。
+- **线**：border-l1 `#D9D9D3 → #7F7F74`（对纸 1.29→3.90，过 3:1）；border-l2 `#C2C2BA → #6F6F64`（1.63→4.90）；
+  border-l3 `#D2D2CA → #7B7B70`；border-l4 `#DDDDD6 → #B3B3A8`。
+- **状态色过 AA**：error `#C0281F → #9E1B12`；success `#1E7A4D → #0E5E33`；warn `#A8730A → #7A4C00`；
+  idle `#8A8A82 → #5F5F55`；business `#A8A400 → #665E00`（2.39→6.39）。deep-diving `#6B5D00 → #5A4E00`。
+  dimmed `#B9B9B0 → #89897E`（仍是禁用色但不再几乎不可见）。
+- 深色不动；品牌黄 `#FFFA00` 不动（继续只能做底色 + 墨字）。无新增动画。
+- 验证：`window.__DSH_ENDFIELD_APPLIED__==='1.4.0'`；浅色 reload 后 html 与 body 的 secondary 都是 `#33332D`；
+  `bg-base=#FBFBF7`、`border-l1=#7F7F74`；截图 `_ef_shots/theme_v140_light_contrast.webp`。回退点 `history/1.3.0.js`。
+
 ## 1.3.0 — 2026-12-15（LIVE PILOT：4 个新的交互效果）
 
 - **指针四角瞄准框**：`.ef-glow::after` 四个 8px 黄色角标 + 中心 2px 方点，跟着 `--ef-mx/--ef-my` 走；
@@ -15,7 +36,7 @@
   guarded primary click → `.ef-click-ping` + `.ef-send-sweep` 同时生成，animationName 正确；
   截图 `_ef_shots/theme_v130_fx_demo.webp`。回退点 `history/1.2.0.js`。
 
-## 1.2.0 — 2026-12-15（右上水印终于完整：72px 干净实心字，让出 utilities；浅色主题加深） — 2026-12-15（右上水印终于完整：72px 干净实心字，让出 utilities；浅色主题加深）
+## 1.2.0 — 2026-12-15（右上水印终于完整：72px 干净实心字，让出 utilities；浅色主题加深）
 
 反馈截图：右上角 ENDFIELD「显示不全，字母有很多重叠」；浅色主题太淡，右下角黄色 + 右边移动黄色特效几乎看不清。
 
