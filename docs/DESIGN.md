@@ -3,7 +3,13 @@
 > 面向维护者。用户视角的用法见 `README.md`；逐版差异见 `CHANGELOG.md`。
 > 设计语汇来自桌面「图书馆」里的 `arknights-ui-design` 规范，本文件只记录**落到代码上的取舍**。
 
-## 0. 当前 1.8.0 — Cold Forge Night + 字里开窗（2026-12-17）
+## 0. 当前 1.9.0 — 扫描随主题 + pin 让位 + tok/s scope + cursor proximity（2026-12-17）
+
+- **1.9.0 fix**：旧浅色扫描 `rgba(201,180,0)` → `rgba(var(--ef-accent-rgb))`；sidebar `panelEntry` hover 时 counter `right:34px`，余出 28px pin 按钮。
+- **tok/s oscilloscope**：`.hNGZaa_pill` 内追加 32×12 SVG；JS 每 180ms 读 `hNGZaa_label` 真实值，24 点；靠 `V4vHZW_running` 判活；静止归零；reduced-motion 隐藏。
+- **header cursor proximity**：`data-ef-pointer="live"` 时 `header::after` 采用 background-clip:text + 位于 `--ef-gx/--ef-gy` 的 radial accent；1.8s idle 还原；reduced-motion 不启用根变量。仅页眉水印，不碰正文。
+
+## 0.1 1.8.0 — Cold Forge Night + 字里开窗（2026-12-17）
 
 - **1.8.0 深色**：换成同套冷钢蓝/石墨/橙的 dark 值（底色 `#0C171D`、layer1 `#13252D`、字 `#E7F0F3`、accent `#FF7A2D`），不再用 1.5 暖黑黄。浅色 1.7 配色原样保留。
 - **字里开窗**：仅新会话英雄标题；JS 从 DOM 实时文字写 `data-ef-title`，标题 `::after` 复制同字并以 signal-orange 横缝开合（`ef-word-slit`，1.04s，延迟 .5s；reduced-motion 隐藏）。用 `html[data-ef-slit=1]` 门控；对话正文无 `.WOwLGG_titleGroup`，不受影响。
