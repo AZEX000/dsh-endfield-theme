@@ -1,4 +1,13 @@
-# 浅色主题对比度（1.4.0）
+# 浅色主题对比度（1.4.0 → 1.5.0）
+
+## 1.5.0 — 采用 01 工业橙（当前）
+
+纸 `#FFF8EF`、墨 `#100D09`、secondary `#40362C`、tertiary `#554737`、caption `#635442`、dimmed `#93826F`；
+accent fill `#F26B1D`、accent-deep `#9A3600`、hover `#FF8A3D`、dim `#B35A2D`；sidebar `#F5EBDD`。
+墨/纸 18.39:1，secondary 11.18，tertiary 8.51，caption 6.92；border-l1 `#9A8874` 3.24（从 1.4 的 3.90 回调），
+border-l2 `#6B5B49` 6.19。强调块仍用 #161616 字（5.94:1，AA），accent-deep 对纸 6.87:1 用作光晕。
+fill/纸 2.89 不是文字 contrast；深橙是对纸做光晕和细线的那一档。`--ef-accent*` 在 light 下是橙，dark 仍解析为黄。
+1.4.0 的旧表保留在下面作为历史（当时只调灰阶，未解决黄底发光；1.5.0 用橙色替换后再看本表）。
 
 ## 参考
 
