@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Harness Editorial · 工业编辑",
-    "description": "把 DeepSeek Harness Web UI 换成暖纸、信号橙的编辑式主题：Instrument Serif 展示字、Inter Tight 界面字、斜切页签、指针光与点击脉冲。",
+    "title": "Harness Editorial · Cold Forge 冷锻",
+    "description": "把 DeepSeek Harness Web UI 换成冷锻工业主题：冷钢蓝 60%、石墨黑 30%、信号橙 10%，Archivo 可变宽体，切角、指针光与点击脉冲。",
     "detail": "docs/DETAIL.md"
   }
 }
