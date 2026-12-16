@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "终末地主题",
-    "description": "把 Web 界面换成终末地风格的工业主题：纸面底色、单一黄色强调、直角切边、荧光笔式链接。",
+    "title": "Harness Editorial · 工业编辑",
+    "description": "把 DeepSeek Harness Web UI 换成暖纸、信号橙的编辑式主题：Instrument Serif 展示字、Inter Tight 界面字、斜切页签、指针光与点击脉冲。",
     "detail": "docs/DETAIL.md"
   }
 }
