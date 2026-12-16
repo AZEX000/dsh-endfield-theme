@@ -23,7 +23,7 @@
   input/textarea/select/[contenteditable] 的 border 用 border-l2 6.19；键盘焦点用墨色 2px。
   装饰细线不再和控件描边同为 3.9:1 的重线。
 - QA：塔台（第三方）的 10px「当前」chip 把 brand 当文字色（#F26B1D / 纸 ≈2.89:1），light 下用
-  `accent-deep #9A3600` 覆盖为可读深橙（约 5.8:1）。
+  `accent-deep #9A3600` 覆盖为可读深橙（约 6.2:1）。
 - 验证：`window.__DSH_ENDFIELD_APPLIED__==='1.5.0'`；getComputedStyle(body): bg #FFF8EF, accent #F26B1D,
   ink #100D09, l1 #9A8874; pointermove → data-ef-pointer=live, glow opacity 1；1.8s 后 → null/0;
   `.ef-click-ping/.ef-send-sweep` 0 个，reticle `::after` content none。
