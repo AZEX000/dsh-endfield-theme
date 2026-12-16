@@ -1,29 +1,19 @@
-# Endfield theme for DeepSeek Harness
+# Harness Editorial for DeepSeek Harness
 
-终末地风格的 DeepSeek Harness Web UI 主题（v1.5.0）：纸面浅色 / 深色两套主题、Saira 宽体字、动态 tab 编号、工业橙信号块与单一指针聚光。**没有构建步骤，也没有 npm 依赖**；client.js 自带字体和全部样式。
+暖纸、墨黑与信号橙的编辑式 Web UI 主题（v1.6.0）。这是从早期 Endfield 试验演化来的版本——**可见字标已改成 HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 与 `data-dsh-endfield` 只为兼容而保留。
 
-## 安装（把压缩包给朋友）
+## 安装
 
-1. 解压 `dsh-endfield-theme-1.5.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
-2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹（本地目录）；或让有 `plugin_manager` 工具的人执行
-   `install_bundle`，`target` 填解压目录的绝对路径。
-3. 启用这个 bundle 后，主题就生效。主题的浅 / 深色在 **设置 → 外观** 里切换（`endfield` / `endfield-dark`）。
-
-安装是当前 profile 级别的，会一直保留。卸载或关闭 bundle 会由插件的 cleanup 全部还原样式。
+1. 解压 `dsh-endfield-theme-1.6.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
+2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 工具的人执行 `install_bundle`，`target` 填解压目录的绝对路径。
+3. 启用这个 bundle，主题立即生效。右下角 EF 面板可以开/关、切浅色/深色。
+4. 停用或卸载即可还原；不需要重启，不需要 npm install。
 
 ## 里面有什么
 
-- 两套 alias token 主题：**1.5.0 浅色 01 工业橙**（纸 `#FFF8EF`、墨 `#100D09`、强调 `#F26B1D`、深橙 `#9A3600`）；深色保留 `#191919` / `#FFFA00`。
-- 页眉字标、Saira 宽体标签、斜切 tab、动态 `01/02/03` 页签编号、黄色气泡眉标、Composer 切角与黄块主按钮。
-- 1.5.0 只剩一个指针特效：跟随光标的深橙聚光，停止移动 1.8s 后淡出；1.3 的准星 / 编号视差 / 点击环 / 发送光脉已收掉。
+- **浅色 Harness Editorial**：纸 `#FFF8EF`、墨 `#100D09`、信号橙 `#F26B1D`、深橙 `#9A3600`；深色保留 `#191919` / `#FFFA00`。
+- **字体系统**：展示字 Instrument Serif（`Harness Serif`，normal + italic），界面字 Inter Tight（`Harness Sans`），数字/眉标 JetBrains Mono（`Harness Mono`）；中文回退 Noto Sans SC / Noto Serif SC。Latin 子集以 data URI 内嵌，附 OFL 许可，免构建。
+- 斜切页签、左栏巨型 `01 / 02 / 03`、页眉 86px 衬线 `HARNESS` 字标、顶栏与纸面同色、2px 墨色键盘焦点。
+- 指针跟随的深橙聚光（停 1.8s 淡出）；点击可交互元素时的 .46s 方环脉冲。1.3 的准星、编号视差和发送光带仍保持收掉。
 
-实现说明在 `docs/DESIGN.md`，逐版变化在 `CHANGELOG.md`，调研在 `docs/RESEARCH-2026-12-15.md`。 浅色对比度数据与 WCAG 依据在 `docs/CONTRAST.md`。
-
-## 许可
-
-MIT。Saira 字体的 OFL 许可见 `fonts/Saira-OFL.txt`。
-
-## 注意
-
-- 这是本地分享用的 bundle（`private: true`，包名 `@local/dsh-endfield-theme`）。要发 npm 或上架，需要改成全网唯一的包名、去掉 `private`、补 license 并做公开仓库。
-- 仅面向 DSH Desktop / Web 的 Web UI；不修改 Host 行为。
+实现说明在 `docs/DESIGN.md`，逐版变化在 `CHANGELOG.md`，对比度依据在 `docs/CONTRAST.md`，1.6.0 QA 见 `docs/QA-1.6.0.md`。
