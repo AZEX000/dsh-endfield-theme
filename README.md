@@ -1,6 +1,6 @@
 # Harness Editorial for DeepSeek Harness
 
-冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.8.0**。
+冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.9.0**。
 从早期 Endfield 试验演化而来：现在的可见字标是 **HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 仅作兼容保留。
 
 ## 1.8.0 色彩：冷锻（Cold Forge）
@@ -22,6 +22,14 @@
 
 Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`fonts/` 里留着原 woff2 和 OFL 许可。
 
+## 1.9.0 细节 + 数据动效
+
+- **EF 面板 / tab 的扫描线**：清掉最后 8 处旧的 `rgba(201,180,0,…)`，改为 `var(--ef-accent-rgb)`；浅色扫线是橙 `242,107,29`，深色是亮橙 `255,122,45`，随主题换。
+- **插件市场的固定按钮与编号**：sidebar counter 的 `right:2px` 在 hover 时移到 `right:34px`；实测 `插件市场` hover 时 `::after` 的 right=34px、opacity=1，pin 按钮从 x=241 起（28px 宽），不再叠到 02。
+- **tok/s 示波器**（neundex 原则）：在真实 `.hNGZaa_pill` 的 token 读数后面追加 32×12px SVG 折线，采样来自画面里的 `274 tok/s`，用 `.V4vHZW_running` 判活；`data-ef-live=1` 时才动，静止归零；reduced-motion 隐藏。
+- **HARNESS 页眉的 cursor proximity**（21st.dev）：`background-clip:text` 的真实水印字，径向高光跟随 `--ef-gx/--ef-gy`，只在 `data-ef-pointer=live` 的 1.8s 内显示；1.8s idle 后回到原水印。只作用页眉，正文不响应。
+- 版本 1.9.0；zip `dsh-endfield-theme-1.9.0.zip`，QA 见 `docs/QA-1.9.0.md`。
+
 ## 1.8.0 动效：字里开窗
 
 - **新会话英雄标题**（实际文字由 JS `data-ef-title` 读取）在入场时出现一道横穿字面的 **signal-orange 窄窗**：宽度遮罩从字心向上下撑开，再合上，总长 1.04s（延迟 .5s）。只在新会话空态出现，不在对话正文里。`prefers-reduced-motion` 下隐藏。
@@ -37,9 +45,9 @@ Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`
 
 ## 安装
 
-1. 解压 `dsh-endfield-theme-1.8.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
+1. 解压 `dsh-endfield-theme-1.9.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
 2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 的会话执行 `install_bundle`（绝对路径）。
 3. 在插件页启用即可；右下角 EF 面板可开/关、浅/深切换。
 4. 停用或卸载即可还原；不需要重启，不需要 npm install。
 
-实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.8.0 QA 见 `docs/QA-1.8.0.md`。
+实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.9.0 QA 见 `docs/QA-1.9.0.md`。
