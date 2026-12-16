@@ -89,10 +89,13 @@
 - 1.4.0「HIGH-CONTRAST LIGHT」：浅色纸 `#F4F4F2→#FBFBF7`、墨 `#161616→#080807`，灰阶拉开
   （secondary 12.25:1、caption 7.14:1、border-l1 3.90:1）；状态色全部加深过 AA。
   `EF140_CSS` 同时挂 html 和 body，修掉 1.2.0 只挂 html 被 body 旧值挡住的 bug。WCAG 1.4.3/1.4.11 对齐。
+- 1.5.0「SIGNAL ORANGE」：采用 01 工业橙；浅色 accent fill/deep `#F26B1D`/`#9A3600`，纸 `#FFF8EF`，墨 `#100D09`。
+  强调色全部变量化（light=橙，dark=黄）；焦点环 2px 墨；撤掉 EF130 的准星/视差/点击环/发送光，
+  只留指针聚光（accent-deep 28%，停 1.8s 淡出）；border-l1 回调到 3.24，控件边界和焦点用 l2/墨。
 
 ## 5. 几何
 
-- `SURFACE`：`border-radius:0`、`box-shadow:none`、焦点环 `1px` 实线（不用发光）。
+- `SURFACE`：`border-radius:0`、`box-shadow:none`、焦点环 `2px` 实线（1.5.0 起；light 墨色，dark 黄；不用发光）。
 - 切角（`clip-path:polygon`）只给**可点元素**：tab、按钮、EF 芯片（芯片为双层：外框 9px 切角 + 内片 7px 切角，`::before` 画外框色、`::after` 画衬底）。
 - 装饰元素不得使用切角；装饰不得压住文字（0.19.0 角标压字、0.36.1 伪元素压字都是先例）。
 
