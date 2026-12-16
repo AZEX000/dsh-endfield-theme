@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Harness Editorial",
-    "description": "Warm-paper, signal-orange editorial skin for the DeepSeek Harness Web UI: Instrument Serif display type, Inter Tight UI type, cut corners, pointer glow and click pulse.",
+    "title": "Harness Editorial · Cold Forge",
+    "description": "Cold Forge industrial skin for DeepSeek Harness: steel-blue 60, graphite 30, signal orange 10, with Archivo variable type, cut corners, pointer glow and click pulse.",
     "detail": "docs/DETAIL.md"
   }
 }
