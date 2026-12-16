@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-endfield-theme",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
-  "description": "Harness Editorial — Cold Forge industrial skin for the DeepSeek Harness Web UI (steel blue 60 / graphite 30 / signal orange 10; Archivo type).",
+  "description": "Harness Editorial — Cold Forge industrial skin for the DeepSeek Harness Web UI: light steel & dark graphite, signal orange, Archivo type, word-slit hero and click pulse.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
