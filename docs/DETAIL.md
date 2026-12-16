@@ -1,20 +1,37 @@
-# Harness Editorial（工业编辑）· 1.6.0
+# Harness Editorial · Cold Forge（冷锻）· 1.7.0
 
-一个 DSH Web UI 主题 bundle：暖纸底色、信号橙强调、衬线展示字与紧排界面字、直角与斜切、巨型页签编号、指针光与点击脉冲。
+一个 DSH Web UI 主题 bundle：冷钢蓝工作纸面、石墨命令栏、单一信号橙、Archivo 工业宽体、机械短动效。
 
-## 它做了什么
+## 1.7.0 主色与 60-30-10
 
-- **1.6.0 Harness Editorial**：可见品牌从 ENDFIELD 改为 HARNESS；页眉 86px `Instrument Serif` 字标，h1–h3 / 页面标题转 `Noto Serif SC` 回退；界面拉丁字用 `Inter Tight`、数字眉标用 `JetBrains Mono`。
-- **配色（1.5.0 起）**：浅色纸 `#FFF8EF`、墨 `#100D09`、强调 `#F26B1D`、深橙光晕 `#9A3600`；顶栏背景与纸面同为 `#FFF8EF`。2px 墨色键盘焦点环；border-l1 3.24:1、border-l2 6.19:1。深色保留 `#191919` / `#FFFA00`。
-- **动效**：鼠标跟随的深橙聚光（accent-deep 28%，停 1.8s 后淡出）；点击可交互元素出现 accent-deep 方环 `.ef-click-ping`（0.46s，520ms 清）；`prefers-reduced-motion` 下都跳过。1.3 的准星、编号视差和发送光脉保持收掉。
-- 启用后给 Web UI 挂上 `html[data-dsh-endfield]` 并根据 `data-ds-theme-source` 覆盖 alias 色板；不改 Host 行为。
-- 右下角 EF 浮动面板：开/关、浅色/深色。
+| 角色 | 占比 | 颜色 | 用在哪里 |
+|---|---:|---|---|
+| 主色：冷钢蓝 | 60% | `#E8EFF1`（layer-1 `#F7FAFB`、layer-2 `#D7E2E6`） | 工作纸面、面板、背景的浅钢色平面 |
+| 辅助色：石墨黑 | 30% | `#0C171D` / 墨 `#0A151A`（hue 201） | 浅色主题的左侧命令栏、正文、边线；和主色同一冷侧 |
+| 强调色：信号橙 | 10% 以内 | `#F26B1D`（hue 22） | 当前页签、新会话、发送、状态/焦点填充；只做填充 |
+
+色轮关系：冷钢蓝和信号橙相差约 171°，按**互补配色**使用——冷色承担安静的大面积，橙色只作少量事件；
+深橙 `#9A3600` 是同一橙色的 deep 形态，用于光晕、细线和强调文字。正文/纸张 15.9:1，墨/橙填充 6.08:1，deep/纸 6.22:1。
+
+## 字体（单一 Latin 字族）
+
+- **Archivo**（可变：wght 100–900，wdth 62–125）——页眉 80px / 800 / wdth 112% 的 `HARNESS`，巨型 `01`、theme wipe、`00` 用紧凑宽度，
+  UI 与正文都用它；中文回退 Noto Sans SC / Microsoft YaHei UI。
+- Latin 子集 data URI 内嵌，OFL 随 `fonts/Archivo-OFL.txt` 提供。1.6 的 Instrument Serif / Inter Tight 展示系统已撤下。
+
+## 部件与动效
+
+- 浅色顶部 `frame` 与 `conversation.header` 已统一到钢蓝页；左侧命令栏是 30% 石墨块，浅字 #E7F0F3 on #0C171D = 15.71:1。
+- 鼠标跟随深橙聚光，停 1.8s 淡出；点击可交互元素的 18px 方环 `.ef-click-ping`（0.46s 放大淡出，520ms 清，reduced-motion 下跳过）。
+- 键盘焦点 `#0A151A` 2px；border-l1 3.25:1，控件 border-l2 6.63:1；纯直角与切角，机械曲线。
+- 启用后挂 `html[data-dsh-endfield]` 并按 `data-ds-theme-source` 覆盖 alias tokens；不改变 Host 行为。
 
 ## 安装
 
-解压 `dsh-endfield-theme-1.6.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
+解压 `dsh-endfield-theme-1.7.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
 
 ## 限制
 
 - 依赖 DSH 0.3.0-rc.2 的 DOM 选择器；DSH 大版本升级后可能需要适配。
-- 本地 bundle 名为 `@local/dsh-endfield-theme`（兼容保留），`private: true`。公开发布前需改名、去 private、补 repository。
+- bundle 名 `@local/dsh-endfield-theme` 是兼容保留的本地 id；`private: true`。公开发布前需改名、去 private、补 repository。
+- 本轮把浅色主调换成了冷钢蓝；深色主题仍是 1.5 的暖黑/黄盘，未一并换色。
