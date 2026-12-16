@@ -1,5 +1,22 @@
 # endfield-theme 变更记录
 
+## 1.8.0 — 2026-12-17（COLD FORGE NIGHT · 字里开窗 · 微擦除）
+
+- **深色主题换到 Cold Forge 色系**：60% 石墨深钢 `#0C171D`（layer1 `#13252D`、layer2 `#1A323C`）+ 30% 钢灰文字/线
+  `#E7F0F3` / `#A6BAC2`, + ≤10% 信号橙 `#FF7A2D`。替换 1.5 到 1.7 的暖黑/黄盘与所有暗色本地 token；
+  focus 用 `#E7F0F3` 2px。dark accent-deep/hover 用 `#FFB078` / `#FF9A5C`；underlines 改 token（不再 #FFC400）。
+  主字/底 15.71:1、secondary 9.02、border-l2 3.65、accent 6.98、墨/橙 7.11（详见 PALETTE / CONTRAST）。
+- **新增主效果「字里开窗」**（来自 landing.love / Studio Marcar「字里开窗」原则，自建内容）：新会话英雄标题
+  （`.WOwLGG_titleGroup > span:first-child`）由 `stampHeroWordmark` 把实时标题写到 `data-ef-title`，`::after` 复制文字，
+  clip-path 在字面中间打开一道 signal-orange 横缝（1.04s，延迟 .5s），只用新会话空态；设置根 `data-ef-slit=1` 门控，
+  unpaint 清理。对话正文不触发；reduce motion 隐藏。
+- **微反馈 block wipe**：`WOwLGG_headline::before` 眉标一次橙色块擦入（.62s），随后回安静钢灰。
+- **深色 QA 修**：`GRgSLq_add` 的 + 按钮是 App 固定浅色底 rgb(245,246,247)，1.8 dark 下变成白圆/看不见图标 → 用
+  layer-2 深底；`DXuOLW_root` 的任务条是 App 固定 rgba(252,253,254,.7) 浅底 → 用 dark layer1；`VUhOWa_indicator`
+  的「新版本」蓝色徽标 → accent-hover / 橙底 11%。
+- 版本 1.8.0；回退点 `history/1.7.0.js`。深色截图：`_ef_shots/theme_v180_dark_hero.webp`、
+  `theme_v180_dark_conversation.webp`；新标题 slit 截图：`theme_v180_word_slit.webp`。
+
 ## 1.7.0 — 2026-12-16（COLD FORGE 冷锻：冷钢蓝 60 / 石墨 30 / 信号橙 10 · Archivo 工业字）
 
 - **先定主基调**：冷钢蓝 `#E8EFF1`（hue 193）做 60% 主色纸面；石墨 `#0C171D` / 墨 `#0A151A`（hue 201）做
