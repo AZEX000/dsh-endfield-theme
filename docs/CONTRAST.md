@@ -1,0 +1,44 @@
+# 浅色主题对比度（1.4.0）
+
+## 参考
+
+- [WCAG 2.2 · 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)：
+  普通文字 ≥ **4.5:1**，大字 ≥ **3:1**。
+- [WCAG 2.2 · 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)：
+  识别 UI 组件及其状态所需的边界、图形 ≥ **3:1**。
+- [WebAIM · Contrast and Color Accessibility](https://webaim.org/articles/contrast/)：同样给出 4.5:1 / 3:1 门槛。
+- 既有终末地调研 `docs/RESEARCH-2026-12-15.md`：大面积近白（#FFF / #F4F4F2）、近黑 #191919，
+  唯一信号色 #FFFA00，黄只做实体块底 + 墨字。
+
+结论：**不引入新色相**。沿用「近白纸 + 近黑墨 + 信号黄」的底色组合，把暖灰阶、边框和状态色全部拉开——
+白场更白，黑场更黑，中间的灰阶不再挤在很窄的浅灰范围里。
+
+## 落地（EF140_CSS）
+
+选择器同时写 `html[data-dsh-endfield][data-ds-theme-source="light"]` 和它下面的 `body`。
+
+1.2.0 曾把浅色的 secondary/tertiary/border-l1/l2 只写在 `html` 上；但 `TOKEN_CSS` 的 `LIGHT` 同时写到
+`html` 和 `body`，body 上的旧值覆盖了从 html 继承的新值（实测 body 的 secondary 还是 `#565650`）。
+1.4.0 将浅色覆盖改写到 html + body，并删掉旧的那段 html-only override。
+
+| 角色 | 旧（实际 body） | 新 | 对纸底（旧 → 新） |
+|---|---|---|---:|
+| bg-base | `#F4F4F2` | `#FBFBF7` | — |
+| bg-layer-2 | `#EDEDE9` | `#E3E3DA` | — |
+| bg-layer-3 | `#E7E7E1` | `#D6D6CB` | — |
+| sidebar | `#EDEDE7` | `#E8E8DF` | — |
+| label-primary | `#161616` | `#080807` | 16.43 → 19.31 |
+| label-secondary | `#565650` | `#33332D` | 6.71 → 12.25 |
+| label-tertiary | `#6C6C64` | `#494941` | 4.81 → 8.75 |
+| label-caption | `#707068` | `#56564D` | 4.53 → 7.14 |
+| label-dimmed | `#B9B9B0` | `#89897E` | 1.79 → 3.41 |
+| border-l1 | `#D9D9D3` | `#7F7F74` | 1.29 → 3.90 |
+| border-l2 | `#C2C2BA` | `#6F6F64` | 1.63 → 4.90 |
+| state error | `#C0281F` | `#9E1B12` | 5.35 → 7.73 |
+| state success | `#1E7A4D` | `#0E5E33` | 4.83 → 7.59 |
+| state warn | `#A8730A` | `#7A4C00` | 3.72 → 7.08 |
+| state idle | `#8A8A82` | `#5F5F55` | 3.16 → 6.22 |
+| state business | `#A8A400` | `#665E00` | 2.39 → 6.39 |
+
+黄底上的墨字仍有 17.86:1（`#080807` on `#FFFA00`）；浅色下仍禁止拿品牌黄直接画字或画线。
+深色令牌完全不动（EF140_CSS 只选 `data-ds-theme-source="light"`）。
