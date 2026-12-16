@@ -1047,13 +1047,8 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-hud .ef-hatch::after{
   background:linear-gradient(to bottom,transparent,color-mix(in srgb,#FFFA00 62%,transparent),transparent)!important;
 }
 
-/* light theme: slightly deeper secondary ink + borders overall */
-html[data-dsh-endfield][data-ds-theme-source="light"]{
-  --dsw-alias-label-secondary:#4C4C46!important;
-  --dsw-alias-label-tertiary:#5D5D55!important;
-  --dsw-alias-border-l1:#CFCFC7!important;
-  --dsw-alias-border-l2:#B7B7AE!important;
-}
+/* 1.4.0: light tokens moved to EF140_CSS and applied to BOTH html and body.
+   (1.2.0 only wrote html, so body kept the softer TOKEN_CSS/EF60 values.) */
 
 `
     /* ---------- 1.3.0: live pilot layer ---------- */
@@ -1126,6 +1121,44 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-send-sweep{
 }
 
 `
+    /* ---------- 1.4.0: high-contrast light palette ---------- */
+    const EF140_CSS = `
+/* 1.4.0 — HIGH-CONTRAST LIGHT.
+   Tuned against WCAG 2.2 SC 1.4.3 (4.5:1 normal text) and 1.4.11 (3:1 non-text UI).
+   The selector must include body: TOKEN_CSS sets the old LIGHT map on body directly,
+   so an html-only override inherits into every descendant behind body's old value. */
+html[data-dsh-endfield][data-ds-theme-source="light"],
+html[data-dsh-endfield][data-ds-theme-source="light"] body{
+  --dsw-alias-bg-base:#FBFBF7!important;
+  --dsw-alias-bg-layer-1:#FFFFFF!important;
+  --dsw-alias-bg-layer-2:#E3E3DA!important;
+  --dsw-alias-bg-layer-3:#D6D6CB!important;
+  --dsw-alias-bg-overlay:#FFFFFF!important;
+  --dsw-alias-border-l1:#7F7F74!important;
+  --dsw-alias-border-l2:#6F6F64!important;
+  --dsw-alias-border-l3:#7B7B70!important;
+  --dsw-alias-border-l4:#B3B3A8!important;
+  --dsw-alias-border-selected:#080807!important;
+  --dsw-alias-label-primary:#080807!important;
+  --dsw-alias-label-secondary:#33332D!important;
+  --dsw-alias-label-tertiary:#494941!important;
+  --dsw-alias-label-caption:#56564D!important;
+  --dsw-alias-label-dimmed:#89897E!important;
+  --dsw-alias-label-primary-bluish:#080807!important;
+  --dsw-alias-link:#080807!important;
+  --dsw-alias-state-error-primary:#9E1B12!important;
+  --dsw-alias-state-idle-primary:#5F5F55!important;
+  --dsw-alias-state-success-primary:#0E5E33!important;
+  --dsw-alias-state-warn-primary:#7A4C00!important;
+  --dsw-alias-state-business-primary:#665E00!important;
+  --dsw-alias-label-deep-diving:#5A4E00!important;
+  --dsw-alias-button-info-fill:#080807!important;
+  --dsw-alias-button-info-hover:#000000!important;
+  --dsw-alias-button-contrast-fill:#080807!important;
+  --dsw-specific-sidebar-fill:#E8E8DF!important;
+}
+`
+
     return {
       apply(ctx) {
         let tokens = null
@@ -1147,7 +1180,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-send-sweep{
           if (styleEl) return
           styleEl = document.createElement('style')
           styleEl.setAttribute('data-dsh-endfield-theme', '')
-          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF130_CSS
+          styleEl.textContent = POLISH + '\n' + TOKEN_CSS + '\n' + TYPO_CSS + '\n' + EF60_CSS + '\n' + EF61_CSS + '\n' + EF62_CSS + '\n' + EF63_CSS + '\n' + EF100_CSS + '\n' + EF101_CSS + '\n' + EF110_CSS + '\n' + EF120_CSS + '\n' + EF130_CSS + '\n' + EF140_CSS
           document.head.appendChild(styleEl)
         }
         let mo = null
@@ -1455,8 +1488,8 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-send-sweep{
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.3.0'
-          console.info('[endfield-theme] v1.3.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.4.0'
+          console.info('[endfield-theme] v1.4.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -1652,7 +1685,7 @@ html[data-dsh-endfield][data-ds-theme-source="light"] .ef-send-sweep{
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.3.0)')
+    console.info('[endfield-theme] module registered (v1.4.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
