@@ -1213,6 +1213,9 @@ html[data-dsh-endfield][data-ds-theme-source="light"] body{
 html[data-dsh-endfield][data-ds-theme-source="light"] :where(input,textarea,select,[role="combobox"],[role="textbox"],[contenteditable="true"]){
   border-color:var(--dsw-alias-border-l2)!important;
 }
+/* 1.5.0 QA: dsh-tower's 10px 「当前」 chip used brand colour as text (2.89:1 on paper).
+   In light switch it to accent-deep on its 10% accent tint. */
+html[data-dsh-endfield][data-ds-theme-source="light"] .twr-chip{color:var(--ef-accent-deep)!important}
 
 /* 1.5.0 — the ONE pointer effect: a spotlight using the deep orange, fading out after
    1.8s idle. Reticle, click ring, send sweep and numeral parallax are retired in 1.5.0. */
