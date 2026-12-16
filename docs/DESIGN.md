@@ -92,6 +92,9 @@
 - 1.5.0「SIGNAL ORANGE」：采用 01 工业橙；浅色 accent fill/deep `#F26B1D`/`#9A3600`，纸 `#FFF8EF`，墨 `#100D09`。
   强调色全部变量化（light=橙，dark=黄）；焦点环 2px 墨；撤掉 EF130 的准星/视差/点击环/发送光，
   只留指针聚光（accent-deep 28%，停 1.8s 淡出）；border-l1 回调到 3.24，控件边界和焦点用 l2/墨。
+- 1.6.0「HARNESS EDITORIAL」：可见 ENDFIELD 字标全部改 HARNESS；字体换成 Instrument Serif（展示）+
+  Inter Tight（界面）+ JetBrains Mono（盒/眉标）+ Noto Serif/Sans SC（中文回退）；light 顶栏背景同纸；
+  恢复单击 pulse（仅 click，accent-deep 2px 方环 0.46s，520ms 清），保留 pointer spotlight。
 
 ## 5. 几何
 
