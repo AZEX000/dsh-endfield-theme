@@ -1,6 +1,11 @@
-# Harness Editorial · Cold Forge（冷锻）· 1.10.0
+# Harness Editorial · Cold Forge（冷锻）· 1.11.0
 
 一个 DSH Web UI 主题 bundle：冷钢蓝工作纸面、石墨命令栏、单一信号橙、Archivo 工业宽体、机械短动效。
+
+## 1.11.0 停用开机 boot wipe
+
+- 移除首次 `paint()` 的 300ms 后 `playThemeWipe()` 调用和 `bootWiped` 状态。打开 / 刷新页面不再扫光。
+- 手动 `data-ds-theme-source` 切换仍触发 `playThemeWipe`（保留 .ef-theme-wipe CSS 与函数为自定义开机做准备）。
 
 ## 1.10.0 性能与 01 视差
 
@@ -49,7 +54,7 @@
 
 ## 安装
 
-解压 `dsh-endfield-theme-1.10.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
+解压 `dsh-endfield-theme-1.11.0.zip`，在 DSH 插件页用「添加插件」选择 `dsh-endfield-theme/`，或在有 `plugin_manager` 的会话里 `install_bundle`（绝对路径）。启用即可，无需重启、无需 npm install。
 
 ## 限制
 
