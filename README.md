@@ -1,6 +1,6 @@
 # Harness Editorial for DeepSeek Harness
 
-冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.10.0**。
+冷锻（Cold Forge）工业主题 for DeepSeek Harness Web UI，**v1.11.0**。
 从早期 Endfield 试验演化而来：现在的可见字标是 **HARNESS / Harness Editorial**，内部 bundle id `@local/dsh-endfield-theme` 仅作兼容保留。
 
 ## 1.8.0 色彩：冷锻（Cold Forge）
@@ -21,6 +21,13 @@
 - 正文：Archivo / Noto Sans SC 常规字重
 
 Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`fonts/` 里留着原 woff2 和 OFL 许可。
+
+## 1.11.0 取消开机 boot wipe（自定义开机动画待做）
+
+- 首次 paint 不再 `setTimeout(playThemeWipe, 300)`；删掉 `bootWiped` 守卫。**打开 / 刷新页面时不再播主题扫光。**
+- 手动切换浅/深色时的 `.ef-theme-wipe` 扫光保留在 `ensureThemeWatch -> playThemeWipe`，CSS 同样保留，之后做自定义开机可以直接复用或替换。
+- 页面加载后的 01 视差、pointer 光、tok/s scope 等 1.10.0 效果不变。
+- QA：`docs/QA-1.11.0.md`。
 
 ## 1.10.0 性能优化 + 01 视差回归
 
@@ -54,9 +61,9 @@ Latin 子集以 data URI 内嵌在 `client.js`，不需要装字体或构建；`
 
 ## 安装
 
-1. 解压 `dsh-endfield-theme-1.10.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
+1. 解压 `dsh-endfield-theme-1.11.0.zip`，得到 `dsh-endfield-theme/` 文件夹。
 2. 在 DSH 的「插件」页面选择 **添加插件 / Add plugin**，指向这个文件夹；或让有 `plugin_manager` 的会话执行 `install_bundle`（绝对路径）。
 3. 在插件页启用即可；右下角 EF 面板可开/关、浅/深切换。
 4. 停用或卸载即可还原；不需要重启，不需要 npm install。
 
-实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.10.0 QA 见 `docs/QA-1.10.0.md`。
+实现说明见 `docs/DESIGN.md`，逐版变更见 `CHANGELOG.md`，对比度依据见 `docs/CONTRAST.md`，1.11.0 QA 见 `docs/QA-1.11.0.md`。
