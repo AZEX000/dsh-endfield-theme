@@ -1,5 +1,13 @@
 # endfield-theme 变更记录
 
+## 1.11.0 — 2026-12-26（取消开机动画 boot wipe）
+
+- 删除 `let bootWiped` 与 `paint()` 中的 `if (!bootWiped) { bootWiped = true; setTimeout(playThemeWipe, 300) }`：
+  首次加载 / 刷新后不再自动播 `.ef-theme-wipe` 的扫光（这是 0.61.0 加的 boot wipe）。
+- 保留 `ensureThemeWatch -> playThemeWipe`：手动切换浅/深色仍播主题切换扫光；`.ef-theme-wipe` CSS 保留，供之后自定义开机动画。
+- 版本 1.11.0；回退 `history/1.10.0.js`。重载后实测 `v=1.11.0 | theme=1 | wipeNow=0 | hud=true`，页面正常下装。
+- QA `docs/QA-1.11.0.md`；截图 `theme_v111_boot_wipe_off.webp`。
+
 ## 1.10.0 — 2026-12-17（性能优化 + 恢复 01 数字视差）
 
 - **重做指针灯光路径**：新增 `.ef-light` 760×760 固定画板，`transform:translate3d(calc(var(--ef-mx) - 380px), calc(var(--ef-my) - 380px),0)` 由 pointer 变量驱动；只合成该层，不再全屏 radial-gradient 重绘。`.ef-glow` 只剩 `01` 排版层，`background:none!important`；同时把 1.5 遗留的 light `opacity:0` 从 `.ef-glow` 拆走，light idle 也会显示 01。
