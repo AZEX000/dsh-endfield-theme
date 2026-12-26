@@ -1730,7 +1730,7 @@ html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
           })
           themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ds-theme-source'] })
         }
-        /* 0.61.0: scroll progress hairline + new-item entrance + boot wipe */
+        /* 0.61.0: scroll progress hairline + new-item entrance */
         let efScrollBound = false
         let efScrollRaf = 0
         let efHeaderCache = null
@@ -1996,7 +1996,6 @@ html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
           efTabNoWatch = new MutationObserver(scheduleEfTabNo)
           efTabNoWatch.observe(document.body, { attributes: true, attributeFilter: ['aria-selected'], childList: true, subtree: true })
         }
-        let bootWiped = false
         function paint() {
           document.documentElement.setAttribute('data-dsh-endfield', '1')
           try { ensureHud() } catch (err) { console.warn('[endfield-theme] hud mount failed', err) }
@@ -2008,7 +2007,8 @@ html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
           try { startEfTabNoWatch() } catch (err) {}
           try { startEfClickPing() } catch (err) {}
           try { startEfScope() } catch (err) {}
-          if (!bootWiped) { bootWiped = true; setTimeout(playThemeWipe, 300) }
+          /* 1.11.0: the first-paint boot wipe is disabled until the custom startup is designed.
+             The manual theme-switch wipe still lives in ensureThemeWatch -> playThemeWipe. */
           scheduleRestyle()
           /* 0.21.1: tab numbering disabled — the injected badge forced tabs to wrap
              (label pushed to a second line, clipped by the tab bar). Keep the CSS
@@ -2026,8 +2026,8 @@ html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
               tokens = theme.overrideTokens('dsh-endfield-theme', all)
             } catch (err) { console.warn('[endfield-theme] override failed', err) }
           }
-          window.__DSH_ENDFIELD_APPLIED__ = '1.10.0'
-          console.info('[endfield-theme] v1.10.0 on · hud layer + loader guard')
+          window.__DSH_ENDFIELD_APPLIED__ = '1.11.0'
+          console.info('[endfield-theme] v1.11.0 on · hud layer + loader guard')
         }
         function unpaint() {
           if (tokens) { try { tokens() } catch (err) {} tokens = null }
@@ -2230,7 +2230,7 @@ html[data-dsh-endfield] .ef-hud[data-ef-pointer="live"] .ef-glow::before{
   window.__DSH_ENDFIELD_REGISTERED__ = true
   try {
     loader.load(__efModule)
-    console.info('[endfield-theme] module registered (v1.10.0)')
+    console.info('[endfield-theme] module registered (v1.11.0)')
   } catch (err) {
     window.__DSH_ENDFIELD_REGISTERED__ = false
     console.error('[endfield-theme] registration failed', err)
