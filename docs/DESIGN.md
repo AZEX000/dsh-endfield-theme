@@ -3,7 +3,12 @@
 > 面向维护者。用户视角的用法见 `README.md`；逐版差异见 `CHANGELOG.md`。
 > 设计语汇来自桌面「图书馆」里的 `arknights-ui-design` 规范，本文件只记录**落到代码上的取舍**。
 
-## 0. 当前 1.10.0 — 性能优化（compositor pointer light）+ 01 视差回归（2026-12-17）
+## 0. 当前 1.11.0 — 取消开机 boot wipe（2026-12-26）
+
+- 首次 paint 不再自动 `playThemeWipe()`（删掉 bootWiped），打开 / 刷新无扫光。**手动**浅/深色切换的扫光仍保留；
+  现有 `.ef-theme-wipe` 与函数先留给“自定义开机动画”复用或替换。
+
+## 0.1 1.10.0 — 性能优化（compositor pointer light）+ 01 视差回归（2026-12-17）
 
 - **1.10.0 性能**：`.ef-light` 760px plate 用 transform 移动（不再全屏 radial/gradient 重绘）；`--ef-mx/my/nx/ny` 只写 HUD，`--ef-gx/gy` 和 `--ef-scroll` 只写 header — root 不再被 pointer/scroll 触发全树 style invalidate（当时 22,271 nodes）。pointer/scroll/observer 均用 rAF 合并；hero 查询移出每次 mutation；`scheduleRestyle` 不再删插 style 3 次；scope 240ms + diff。
 - **恢复 01**：`.ef-glow` 的 `opacity:0`（1.5 给 spotlight 留下的副作用）被拆掉，light idle 不再把 01 隐藏；`--ef-nx/--ef-ny` 重新写入，`::before` transform ±12px/±9px + .28s transition，idle 回中。
